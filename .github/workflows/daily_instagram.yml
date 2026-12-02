@@ -1,0 +1,90 @@
+name: Daily Instagram Auto-Post (2 Posts + 1 Reel)
+
+on:
+  schedule:
+    # 09:00 AM IST (03:30 UTC) -> Morning Carousel Post
+    - cron: "30 3 * * *"
+    # 04:00 PM IST (10:30 UTC) -> Daily Product Reel
+    - cron: "30 10 * * *"
+    # 08:30 PM IST (15:00 UTC) -> Evening Carousel Post
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Content type to publish"
+        required: true
+        default: "reel"
+        type: choice
+        options:
+          - post
+          - reel
+      dry_run:
+        description: "Preview & generate Reel without posting to Instagram"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Determine mode (post vs reel)
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 10 * * *" ]; then
+            echo "mode=reel" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=post" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run Instagram auto-poster
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_WEBHOOK_URL: ${{ secrets.IG_WEBHOOK_URL }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA="--dry-run"
+          fi
+          python ig_poster.py --mode "${{ steps.pick.outputs.mode }}" $EXTRA
+
+      - name: Upload generated Reel preview artifact
+        if: steps.pick.outputs.mode == 'reel'
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-reel-${{ github.run_number }}
+          path: out/*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Save posting state back to repo
+        run: |
+          if ! git diff --quiet state.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "chore: update instagram autopost state [skip ci]"
+            git push
+          fi
