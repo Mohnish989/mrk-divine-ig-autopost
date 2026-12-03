@@ -17,7 +17,22 @@
       "sku": "SHRI-LGD-002",
       "video_path": "reels/SHRI-LGD-002_MAKING_FULL_PRODUCT_END_10S_V3.mp4",
       "media_id": "17999709546058556"
+    },
+    {
+      "timestamp_ist": "2026-12-03T21:07:52+05:30",
+      "slot": "evening",
+      "mode": "carousel",
+      "carousel_id": "Design 01",
+      "skus": [
+        "SHRI-LGD-167",
+        "SHRI-LGD-168"
+      ],
+      "media_id": "18128129191706485",
+      "fb_post_id": null
     }
   ],
-  "last_reel_category": "not_wear"
+  "last_reel_category": "not_wear",
+  "posted_carousels": [
+    "Design 01"
+  ]
 }
