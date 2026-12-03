@@ -19,6 +19,7 @@ from reel_maker import build_reel
 BASE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = BASE_DIR / "catalog.json"
 CAROUSELS_PATH = BASE_DIR / "carousels.json"
+REELS_QUEUE_PATH = BASE_DIR / "reels_queue.json"
 STATE_PATH = BASE_DIR / "state.json"
 OUT_DIR = BASE_DIR / "out"
 
@@ -141,21 +142,25 @@ def build_carousel_caption(carousel: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def build_reel_caption(product: dict[str, Any]) -> str:
-    title = product.get("title", "Designer Laddu Gopal Poshak")
-    color = product.get("color", "")
-    sku = product.get("sku", "")
-    min_price = product.get("min_price", 490)
-    sizes = product.get("sizes") or [1, 2, 3, 4, 5, 6, 7, 8]
+def build_reel_caption(reel_item: dict[str, Any]) -> str:
+    title = str(reel_item.get("title", "Designer Laddu Gopal Poshak")).strip()
+    color = str(reel_item.get("color", "")).strip()
+    sku = str(reel_item.get("sku", "")).strip()
+    min_price = reel_item.get("min_price", 490)
+    sizes = reel_item.get("sizes") or [1, 2, 3, 4, 5, 6, 7, 8]
     size_str = f"{min(sizes)} to {max(sizes)}" if len(sizes) > 1 else str(sizes[0])
-    keywords_25 = build_25_keywords(title, [color] if color else [])
+    keywords_25 = build_25_keywords(title, [c.strip() for c in color.replace(" and ", ",").split(",") if c.strip()])
+    assert len(HASHTAGS_5) == 5
+    assert len(keywords_25) == 25
 
     lines = [
-        f"राधे राधे! 🙏✨ {title} — Shree Laddu Gopal Ji Poshak ✨",
+        f"राधे राधे! 🙏✨ लला की हाथ से बनी प्रीमियम पोशाक — {title} ✨",
         "",
-        f"🌸 Color: {color}" if color else "🌸 Handcrafted Devotional Collection",
+        f"🌸 Colour: {color}" if color else "🌸 Handcrafted Devotional Collection",
+        "🧵 Dekhiye is poshak ke making ki sundar jhalak — Har ek moti aur phool pyaar se sajaya gaya hai!",
         f"📏 Available Sizes: {size_str} | 💰 Starting ₹{min_price} | SKU: {sku}",
-        f'🛍️ Order karne ke liye "{sku}" likh kar DM karein!',
+        "💬 Aapko ye handmade design kaisa laga? Comment mein 'Radhe Radhe' zaroor likhein! 🙏",
+        f'🛍️ Size, rate aur order ke liye "{sku}" likh kar DM karein!',
         "",
         " ".join(HASHTAGS_5),
         "",
@@ -173,14 +178,10 @@ def pick_next_carousel(carousels: list[dict[str, Any]], state: dict[str, Any]) -
     return pool[0]
 
 
-def pick_next_product(catalog: list[dict[str, Any]], state: dict[str, Any], mode: str) -> dict[str, Any]:
-    key_field = "posted_posts" if mode == "post" else "posted_reels"
-    posted_set = set(state.get(key_field, []))
-    pool = [p for p in catalog if p["id"] not in posted_set]
-    if not pool:
-        state[key_field] = []
-        pool = list(catalog)
-    return pool[0]
+def pick_next_reel(reels_queue: list[dict[str, Any]], state: dict[str, Any]) -> dict[str, Any] | None:
+    posted_set = set(state.get("posted_reels", []))
+    pool = [r for r in reels_queue if r["id"] not in posted_set]
+    return pool[0] if pool else None
 
 
 def raw_github_url(rel_path: str) -> str:
@@ -329,17 +330,25 @@ def main() -> int:
         print(f"SUCCESS: Published carousel -> media_id={media_id}")
         return 0
 
-    # Manual Reel mode (only when explicitly requested)
-    catalog = load_json(CATALOG_PATH, [])
-    if not catalog:
-        print("ERROR: catalog.json missing.", file=sys.stderr)
+    # Real making Reels mode (from reels_queue.json)
+    reels_queue = load_json(REELS_QUEUE_PATH, [])
+    if not reels_queue:
+        print("ERROR: reels_queue.json missing. Run build_reels_queue.py first.", file=sys.stderr)
         return 1
-    product = pick_next_product(catalog, state, "reel")
-    caption = build_reel_caption(product)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    reel_file = OUT_DIR / f"reel_{product['key']}.mp4"
-    build_reel(product, BASE_DIR, reel_file)
-    print(f"Reel ready: {reel_file} ({reel_file.stat().st_size / (1024 * 1024):.2f} MB)")
+
+    reel_item = pick_next_reel(reels_queue, state)
+    if reel_item is None:
+        print("All making Reels in reels_queue.json have been posted. Nothing to post.")
+        return 0
+
+    reel_file = BASE_DIR / reel_item["video_path"]
+    if not reel_file.exists():
+        print(f"ERROR: Video file missing: {reel_file}", file=sys.stderr)
+        return 1
+
+    caption = build_reel_caption(reel_item)
+    print("=== MAKING REEL (FROM 01 LATEST MAKING REELS) ===")
+    print(f"Reel: {reel_item['sku']} | {reel_item['title']} | File: {reel_item['video_path']} ({reel_file.stat().st_size / (1024 * 1024):.2f} MB)")
     print("\nCaption:\n" + caption + "\n")
 
     if is_dry:
@@ -347,13 +356,13 @@ def main() -> int:
         return 0
 
     media_id = publish_reel(reel_file, caption, ig_user_id, ig_token)
-    state.setdefault("posted_reels", []).append(product["id"])
+    state.setdefault("posted_reels", []).append(reel_item["id"])
     state.setdefault("history", []).append(
         {
             "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
             "mode": "reel",
-            "product_id": product["id"],
-            "sku": product["sku"],
+            "sku": reel_item["sku"],
+            "video_path": reel_item["video_path"],
             "media_id": media_id,
         }
     )

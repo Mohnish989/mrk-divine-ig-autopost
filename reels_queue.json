@@ -1,0 +1,150 @@
+[
+  {
+    "id": "SHRI-LGD-002",
+    "sku": "SHRI-LGD-002",
+    "title": "Yellow Floral Border",
+    "color": "Yellow and Red",
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "video_path": "reels/SHRI-LGD-002_MAKING_FULL_PRODUCT_END_10S_V3.mp4"
+  },
+  {
+    "id": "SHRI-LGD-005",
+    "sku": "SHRI-LGD-005",
+    "title": "Yellow Rose Border",
+    "color": "Yellow and Pink",
+    "min_price": 1490,
+    "sizes": [
+      5,
+      6,
+      8
+    ],
+    "video_path": "reels/SHRI-LGD-005_MAKING_15S.mp4"
+  },
+  {
+    "id": "SHRI-LGD-006",
+    "sku": "SHRI-LGD-006",
+    "title": "Mint Green Scallops",
+    "color": "Mint Green and Yellow",
+    "min_price": 750,
+    "sizes": [
+      4
+    ],
+    "video_path": "reels/SHRI-LGD-006_MAKING_15S.mp4"
+  },
+  {
+    "id": "SHRI-LGD-007",
+    "sku": "SHRI-LGD-007",
+    "title": "Yellow Flowers",
+    "color": "Yellow and Gold",
+    "min_price": 450,
+    "sizes": [
+      4
+    ],
+    "video_path": "reels/SHRI-LGD-007_MAKING_15S.mp4"
+  },
+  {
+    "id": "SHRI-LGD-008",
+    "sku": "SHRI-LGD-008",
+    "title": "Green Peacock",
+    "color": "Green and Blue",
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "video_path": "reels/SHRI-LGD-008_MAKING_15S.mp4"
+  },
+  {
+    "id": "SHRI-LGD-009",
+    "sku": "SHRI-LGD-009",
+    "title": "Green Paisley Motifs",
+    "color": "Green and Gold",
+    "min_price": 700,
+    "sizes": [
+      4,
+      5
+    ],
+    "video_path": "reels/SHRI-LGD-009_MAKING_15S.mp4"
+  },
+  {
+    "id": "SHRI-LGD-010",
+    "sku": "SHRI-LGD-010",
+    "title": "MRK DIVINE Laddu Gopal Dress, Green, Floral Motifs",
+    "color": "Green and Red",
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "video_path": "reels/SHRI-LGD-010_MAKING_15S.mp4"
+  },
+  {
+    "id": "SHRI-LGD-011",
+    "sku": "SHRI-LGD-011",
+    "title": "Green Floral Motifs",
+    "color": "Green and Red",
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "video_path": "reels/SHRI-LGD-011_MAKING_15S.mp4"
+  },
+  {
+    "id": "SHRI-LGD-012",
+    "sku": "SHRI-LGD-012",
+    "title": "Green Paisley",
+    "color": "Green and Gold",
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "video_path": "reels/SHRI-LGD-012_MAKING_15S.mp4"
+  },
+  {
+    "id": "SHRI-LGD-013",
+    "sku": "SHRI-LGD-013",
+    "title": "Pink Flowers",
+    "color": "Pink and White",
+    "min_price": 800,
+    "sizes": [
+      4
+    ],
+    "video_path": "reels/SHRI-LGD-013_MAKING_15S.mp4"
+  }
+]
