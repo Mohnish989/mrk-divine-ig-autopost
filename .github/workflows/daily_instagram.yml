@@ -1,10 +1,10 @@
-name: Daily Instagram Auto-Post (2 Colour-Variation Carousels)
+name: Daily Instagram Auto-Post (8 AM Reel + 7 PM Carousel)
 
 on:
   schedule:
-    # 08:00 AM IST (02:30 UTC) -> Morning Same-Design Colour Variations Carousel
+    # 08:00 AM IST (02:30 UTC) -> Making Reel (auto-switches to Colour Carousel once all 10 Reels finish)
     - cron: "30 2 * * *"
-    # 07:00 PM IST (13:30 UTC) -> Evening Same-Design Colour Variations Carousel
+    # 07:00 PM IST (13:30 UTC) -> Same-Design Colour-Variation Carousel (bg wali images)
     - cron: "30 13 * * *"
   workflow_dispatch:
     inputs:
@@ -16,6 +16,7 @@ on:
         options:
           - post
           - reel
+          - reel_or_post
       dry_run:
         description: "Preview only without posting to Instagram"
         required: false
@@ -37,35 +38,30 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg (only needed if manually triggered with mode=reel)
-        if: inputs.mode == 'reel'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-
       - name: Install Python dependencies
         run: pip install -r requirements.txt
+
+      - name: Determine mode for schedule or manual run
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "30 2 * * *" ]; then
+            echo "mode=reel_or_post" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=post" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run Instagram auto-poster
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: |
-          MODE="${{ inputs.mode || 'post' }}"
           EXTRA=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             EXTRA="--dry-run"
           fi
-          python ig_poster.py --mode "$MODE" $EXTRA
-
-      - name: Upload generated Reel preview artifact
-        if: inputs.mode == 'reel'
-        uses: actions/upload-artifact@v4
-        with:
-          name: generated-reel-${{ github.run_number }}
-          path: out/*.mp4
-          retention-days: 3
-          if-no-files-found: ignore
+          python ig_poster.py --mode "${{ steps.pick.outputs.mode }}" $EXTRA
 
       - name: Save posting state back to repo
         run: |

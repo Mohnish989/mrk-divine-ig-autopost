@@ -283,16 +283,27 @@ def publish_reel(video_path: Path, caption: str, ig_user_id: str, token: str) ->
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="MRK Divine / Shri Gori Arts Instagram Auto Poster")
-    parser.add_argument("--mode", choices=["post", "carousel", "reel"], default="post")
+    parser.add_argument("--mode", choices=["post", "carousel", "reel", "reel_or_post"], default="post")
     parser.add_argument("--dry-run", action="store_true", help="Preview only; do not call Instagram API or mutate state")
     args = parser.parse_args()
 
-    mode = "post" if args.mode in ("post", "carousel") else "reel"
     state = load_json(STATE_PATH, {"posted_carousels": [], "posted_posts": [], "posted_reels": [], "history": []})
 
     ig_user_id = os.getenv("IG_USER_ID", "").strip()
     ig_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
     is_dry = args.dry_run or (not ig_user_id or not ig_token)
+
+    mode = args.mode
+    if mode == "reel_or_post":
+        reels_queue = load_json(REELS_QUEUE_PATH, [])
+        next_reel = pick_next_reel(reels_queue, state) if reels_queue else None
+        if next_reel is not None:
+            mode = "reel"
+        else:
+            print("All making Reels finished — switching automatically to Colour-Variation Carousel.")
+            mode = "post"
+    elif mode == "carousel":
+        mode = "post"
 
     if mode == "post":
         carousels = load_json(CAROUSELS_PATH, [])
