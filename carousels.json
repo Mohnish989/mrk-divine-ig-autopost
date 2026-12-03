@@ -1,0 +1,3640 @@
+[
+  {
+    "id": "Design 01",
+    "design_group": "Design 01",
+    "theme": "Floral Beads",
+    "colors": [
+      "Red",
+      "Lavender"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 01",
+        "sku": "SHRI-LGD-167",
+        "title": "Red Floral Beads",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-167/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 02",
+        "sku": "SHRI-LGD-168",
+        "title": "Lavender Floral Border",
+        "color": "Lavender",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-168/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 02",
+    "design_group": "Design 02",
+    "theme": "Peacock Feather",
+    "colors": [
+      "Multicolour"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 06",
+        "sku": "SHRI-LGD-172",
+        "title": "Multicolour Peacock Feather",
+        "color": "Multicolour",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-172/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 07",
+        "sku": "SHRI-LGD-173",
+        "title": "Multicolour Peacock Feather",
+        "color": "Multicolour",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-173/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 03",
+    "design_group": "Design 03",
+    "theme": "Peacock Feather",
+    "colors": [
+      "Pink",
+      "Orange",
+      "Peach"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 08",
+        "sku": "SHRI-LGD-174",
+        "title": "Pink Peacock Feather",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-174/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 59",
+        "sku": "SHRI-LGD-219",
+        "title": "Orange Peacock Feather",
+        "color": "Orange",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-219/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 117",
+        "sku": "SHRI-LGD-255",
+        "title": "Peach Peacock Feather",
+        "color": "Peach",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-255/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 04",
+    "design_group": "Design 04",
+    "theme": "Scalloped Roses",
+    "colors": [
+      "Olive Green",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 18",
+        "sku": "SHRI-LGD-184",
+        "title": "Olive Green Scalloped Roses",
+        "color": "Olive Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-184/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 21",
+        "sku": "SHRI-LGD-187",
+        "title": "Yellow Paisley Roses",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-187/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 05",
+    "design_group": "Design 05",
+    "theme": "Rose Border",
+    "colors": [
+      "Olive Green",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 19",
+        "sku": "SHRI-LGD-185",
+        "title": "Olive Green Rose Border",
+        "color": "Olive Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-185/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 22",
+        "sku": "SHRI-LGD-188",
+        "title": "Yellow Rose Border",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-188/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 06",
+    "design_group": "Design 06",
+    "theme": "Rose Border",
+    "colors": [
+      "Olive Green",
+      "Yellow",
+      "Mint Green"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 20",
+        "sku": "SHRI-LGD-186",
+        "title": "Olive Green Rose Border",
+        "color": "Olive Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-186/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 23",
+        "sku": "SHRI-LGD-189",
+        "title": "Yellow Scalloped Roses",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-189/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 25",
+        "sku": "SHRI-LGD-191",
+        "title": "Mint Green Rose Border",
+        "color": "Mint Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-191/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 07",
+    "design_group": "Design 07",
+    "theme": "Gold Paisley",
+    "colors": [
+      "Red",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 33",
+        "sku": "SHRI-LGD-199",
+        "title": "Red Gold Paisley",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-199/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 37",
+        "sku": "SHRI-LGD-203",
+        "title": "Yellow Gold Paisley",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-203/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 08",
+    "design_group": "Design 08",
+    "theme": "Floral Teardrops",
+    "colors": [
+      "Red",
+      "Turquoise"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 34",
+        "sku": "SHRI-LGD-200",
+        "title": "Red Floral Teardrops",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-200/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 35",
+        "sku": "SHRI-LGD-201",
+        "title": "Turquoise Floral Teardrops",
+        "color": "Turquoise",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-201/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 09",
+    "design_group": "Design 09",
+    "theme": "Floral Medallions",
+    "colors": [
+      "Blue",
+      "Red",
+      "Dark Green"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 52",
+        "sku": "SHRI-LGD-213",
+        "title": "Blue Floral Medallions",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-213/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 53",
+        "sku": "SHRI-LGD-214",
+        "title": "Red Floral Medallions",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-214/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 54",
+        "sku": "SHRI-LGD-215",
+        "title": "Dark Green Floral Medallions",
+        "color": "Dark Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-215/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 10",
+    "design_group": "Design 10",
+    "theme": "Petal Fans",
+    "colors": [
+      "Dark Green",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 75",
+        "sku": "SHRI-LGD-224",
+        "title": "Dark Green Red Petal Fans",
+        "color": "Dark Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-224/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 81",
+        "sku": "SHRI-LGD-229",
+        "title": "Yellow Red Fan Border",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-229/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 11",
+    "design_group": "Design 11",
+    "theme": "Small Flowers",
+    "colors": [
+      "Dark Green",
+      "Peach",
+      "Light Green",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 76",
+        "sku": "SHRI-LGD-225",
+        "title": "Dark Green Small Flowers",
+        "color": "Dark Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-225/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 77",
+        "sku": "SHRI-LGD-226",
+        "title": "Peach Gold Flowers",
+        "color": "Peach",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-226/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 235",
+        "sku": "SHRI-LGD-353",
+        "title": "Light Green Small Gold Flowers",
+        "color": "Light Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-353/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 237",
+        "sku": "SHRI-LGD-355",
+        "title": "Yellow Small Gold Flowers",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-355/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 12",
+    "design_group": "Design 12",
+    "theme": "Daisy Scallops",
+    "colors": [
+      "Orange",
+      "Mint Green",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 85",
+        "sku": "SHRI-LGD-231",
+        "title": "Orange Daisy Scallops",
+        "color": "Orange",
+        "min_price": 1280,
+        "sizes": [
+          4,
+          5,
+          6
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-231/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 119",
+        "sku": "SHRI-LGD-256",
+        "title": "Mint Green Gold Daisy Leaves",
+        "color": "Mint Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-256/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 244",
+        "sku": "SHRI-LGD-358",
+        "title": "Yellow Gold Daisy Leaves",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-358/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 13",
+    "design_group": "Design 13",
+    "theme": "Floral Ring",
+    "colors": [
+      "Green",
+      "Slate Blue",
+      "Orange",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 91",
+        "sku": "SHRI-LGD-234",
+        "title": "Green Pink Floral Ring",
+        "color": "Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-234/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 92",
+        "sku": "SHRI-LGD-235",
+        "title": "Slate Blue Pink Floral Ring",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-235/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 99",
+        "sku": "SHRI-LGD-238",
+        "title": "Orange Blue Green Flowers",
+        "color": "Orange",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-238/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 104",
+        "sku": "SHRI-LGD-243",
+        "title": "Orange Blue White Flowers",
+        "color": "Orange",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-243/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 147",
+        "sku": "SHRI-LGD-276",
+        "title": "Yellow Blue Pink Flowers",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-276/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 149",
+        "sku": "SHRI-LGD-278",
+        "title": "Yellow Pink Floral Ring",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-278/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 14",
+    "design_group": "Design 14",
+    "theme": "Roses",
+    "colors": [
+      "White",
+      "Light Green"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 94",
+        "sku": "SHRI-LGD-236",
+        "title": "White Pink Roses",
+        "color": "White",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-236/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 278",
+        "sku": "SHRI-LGD-388",
+        "title": "Light Green Pink Rose Panels",
+        "color": "Light Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-388/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 15",
+    "design_group": "Design 15",
+    "theme": "Gold Daisies",
+    "colors": [
+      "Yellow",
+      "Peach",
+      "Mint Green"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 107",
+        "sku": "SHRI-LGD-245",
+        "title": "Yellow Gold Daisies",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-245/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 108",
+        "sku": "SHRI-LGD-246",
+        "title": "Peach Daisy Scallops",
+        "color": "Peach",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-246/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 178",
+        "sku": "SHRI-LGD-301",
+        "title": "Mint Green Daisy Border",
+        "color": "Mint Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-301/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 16",
+    "design_group": "Design 16",
+    "theme": "Gem Scallops",
+    "colors": [
+      "Green"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 121",
+        "sku": "SHRI-LGD-258",
+        "title": "Green Red Gem Scallops",
+        "color": "Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-258/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 274",
+        "sku": "SHRI-LGD-384",
+        "title": "Green Gold Scalloped Star",
+        "color": "Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-384/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 17",
+    "design_group": "Design 17",
+    "theme": "Looped Bead Edge",
+    "colors": [
+      "Orange",
+      "Blue",
+      "Sky Blue",
+      "Green",
+      "Olive Green",
+      "Lavender",
+      "Mint Green",
+      "Slate Blue",
+      "Dark Green"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 126",
+        "sku": "SHRI-LGD-260",
+        "title": "Orange Looped Bead Edge",
+        "color": "Orange",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-260/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 310",
+        "sku": "SHRI-LGD-418",
+        "title": "Blue Looped Bead Border",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-418/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 311",
+        "sku": "SHRI-LGD-419",
+        "title": "Sky Blue Looped Bead Border",
+        "color": "Sky Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-419/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 337",
+        "sku": "SHRI-LGD-438",
+        "title": "Green Looped Bead Border",
+        "color": "Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-438/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 358",
+        "sku": "SHRI-LGD-455",
+        "title": "Olive Green Looped Bead Border",
+        "color": "Olive Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-455/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 359",
+        "sku": "SHRI-LGD-456",
+        "title": "Lavender Looped Bead Border",
+        "color": "Lavender",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-456/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 360",
+        "sku": "SHRI-LGD-457",
+        "title": "Mint Green Looped Bead Border",
+        "color": "Mint Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-457/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 361",
+        "sku": "SHRI-LGD-458",
+        "title": "Slate Blue Looped Bead Border",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-458/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 362",
+        "sku": "SHRI-LGD-459",
+        "title": "Dark Green Looped Bead Border",
+        "color": "Dark Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-459/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 18",
+    "design_group": "Design 18",
+    "theme": "Gold Rose Panels",
+    "colors": [
+      "Slate Blue",
+      "Mint Green",
+      "Blue"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 137",
+        "sku": "SHRI-LGD-267",
+        "title": "Slate Blue Gold Rose Panels",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-267/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 158",
+        "sku": "SHRI-LGD-284",
+        "title": "Mint Green Gold Draped Roses",
+        "color": "Mint Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-284/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 166",
+        "sku": "SHRI-LGD-290",
+        "title": "Blue Gold Rose Panels",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-290/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 19 (Part 1)",
+    "design_group": "Design 19",
+    "theme": "Flowers",
+    "colors": [
+      "Slate Blue",
+      "Orange",
+      "Yellow",
+      "Blue",
+      "Pink"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 138",
+        "sku": "SHRI-LGD-268",
+        "title": "Slate Blue Pink Red Flowers",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-268/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 142",
+        "sku": "SHRI-LGD-272",
+        "title": "Orange Blue Green Flowers",
+        "color": "Orange",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-272/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 148",
+        "sku": "SHRI-LGD-277",
+        "title": "Yellow Pink Blue Flowers",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-277/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 150",
+        "sku": "SHRI-LGD-279",
+        "title": "Yellow Orange Floral Edge",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-279/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 152",
+        "sku": "SHRI-LGD-280",
+        "title": "Blue Red Green Flowers",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-280/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 171",
+        "sku": "SHRI-LGD-295",
+        "title": "Pink Blue White Flowers",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-295/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 188",
+        "sku": "SHRI-LGD-308",
+        "title": "Pink Yellow Blue Flowers",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-308/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 19 (Part 2)",
+    "design_group": "Design 19",
+    "theme": "Flowers",
+    "colors": [
+      "Purple",
+      "Yellow",
+      "Light Green",
+      "Pink"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 189",
+        "sku": "SHRI-LGD-309",
+        "title": "Purple Yellow Floral Edge",
+        "color": "Purple",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-309/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 192",
+        "sku": "SHRI-LGD-312",
+        "title": "Yellow Blue Red Floral Edge",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-312/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 194",
+        "sku": "SHRI-LGD-314",
+        "title": "Light Green Red White Flowers",
+        "color": "Light Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-314/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 251",
+        "sku": "SHRI-LGD-361",
+        "title": "Yellow Blue Pink Flowers",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-361/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 252",
+        "sku": "SHRI-LGD-362",
+        "title": "Pink Yellow Green Flowers",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-362/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 253",
+        "sku": "SHRI-LGD-363",
+        "title": "Pink Green Purple Flowers",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-363/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 20",
+    "design_group": "Design 20",
+    "theme": "Pale Flower Clusters",
+    "colors": [
+      "Orange",
+      "Purple",
+      "Blue",
+      "Pink"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 145",
+        "sku": "SHRI-LGD-274",
+        "title": "Orange Pale Flower Clusters",
+        "color": "Orange",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-274/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 164",
+        "sku": "SHRI-LGD-288",
+        "title": "Purple Pale Flower Clusters",
+        "color": "Purple",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-288/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 165",
+        "sku": "SHRI-LGD-289",
+        "title": "Blue Pale Flower Clusters",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-289/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 184",
+        "sku": "SHRI-LGD-306",
+        "title": "Pink Pale Flower Clusters",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-306/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 21",
+    "design_group": "Design 21",
+    "theme": "Medallion Tassels",
+    "colors": [
+      "Blue",
+      "White"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 155",
+        "sku": "SHRI-LGD-281",
+        "title": "Blue Medallion Tassels",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-281/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 167",
+        "sku": "SHRI-LGD-291",
+        "title": "White Medallion Tassels",
+        "color": "White",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-291/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 22",
+    "design_group": "Design 22",
+    "theme": "Flower Clusters",
+    "colors": [
+      "Pink",
+      "White",
+      "Orange"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 163",
+        "sku": "SHRI-LGD-287",
+        "title": "Pink Blue Flower Clusters",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-287/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 190",
+        "sku": "SHRI-LGD-310",
+        "title": "White Blue Flower Clusters",
+        "color": "White",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-310/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 191",
+        "sku": "SHRI-LGD-311",
+        "title": "Orange Blue Flower Clusters",
+        "color": "Orange",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-311/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 23",
+    "design_group": "Design 23",
+    "theme": "Gold Teardrop Panels",
+    "colors": [
+      "Pink",
+      "Purple",
+      "Orange"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 168",
+        "sku": "SHRI-LGD-292",
+        "title": "Pink Gold Teardrop Panels",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-292/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 169",
+        "sku": "SHRI-LGD-293",
+        "title": "Purple Gold Teardrop Panels",
+        "color": "Purple",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-293/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 170",
+        "sku": "SHRI-LGD-294",
+        "title": "Pink Gold Beaded Panels",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-294/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 180",
+        "sku": "SHRI-LGD-302",
+        "title": "Orange Gold Teardrop Panels",
+        "color": "Orange",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-302/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 24",
+    "design_group": "Design 24",
+    "theme": "Leaf Medallions",
+    "colors": [
+      "Yellow",
+      "Red"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 185",
+        "sku": "SHRI-LGD-307",
+        "title": "Yellow Red Leaf Medallions",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-307/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 271",
+        "sku": "SHRI-LGD-381",
+        "title": "Red Pale Leaf Medallions",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-381/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 25",
+    "design_group": "Design 25",
+    "theme": "Medallions",
+    "colors": [
+      "Light Green",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 203",
+        "sku": "SHRI-LGD-321",
+        "title": "Light Green Red Medallions",
+        "color": "Light Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-321/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 204",
+        "sku": "SHRI-LGD-322",
+        "title": "Yellow Red Medallions",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-322/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 26",
+    "design_group": "Design 26",
+    "theme": "Rose Rings",
+    "colors": [
+      "Blue",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 205",
+        "sku": "SHRI-LGD-323",
+        "title": "Blue Red Rose Rings",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-323/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 206",
+        "sku": "SHRI-LGD-324",
+        "title": "Yellow Red Rose Rings",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-324/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 27",
+    "design_group": "Design 27",
+    "theme": "Teardrops",
+    "colors": [
+      "Pink",
+      "Blue"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 207",
+        "sku": "SHRI-LGD-325",
+        "title": "Pink Blue Teardrops",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-325/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 208",
+        "sku": "SHRI-LGD-326",
+        "title": "Blue Pink Teardrops",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-326/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 28",
+    "design_group": "Design 28",
+    "theme": "Floral Bead Rings",
+    "colors": [
+      "Cream",
+      "Lavender"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 215",
+        "sku": "SHRI-LGD-333",
+        "title": "Cream Floral Bead Rings",
+        "color": "Cream",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-333/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 270",
+        "sku": "SHRI-LGD-380",
+        "title": "Lavender White Floral Rings",
+        "color": "Lavender",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-380/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 29",
+    "design_group": "Design 29",
+    "theme": "Gold Scalloped Star",
+    "colors": [
+      "Pink",
+      "Maroon"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 218",
+        "sku": "SHRI-LGD-336",
+        "title": "Pink Gold Scalloped Star",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-336/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 219",
+        "sku": "SHRI-LGD-337",
+        "title": "Maroon Gold Floral Scallops",
+        "color": "Maroon",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-337/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 30",
+    "design_group": "Design 30",
+    "theme": "Star Scalloped Border",
+    "colors": [
+      "Blue",
+      "Red"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 221",
+        "sku": "SHRI-LGD-339",
+        "title": "Blue Star Scalloped Border",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-339/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 222",
+        "sku": "SHRI-LGD-340",
+        "title": "Red Star Scalloped Border",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-340/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 31",
+    "design_group": "Design 31",
+    "theme": "Looped Bead Rings",
+    "colors": [
+      "Light Green",
+      "Turquoise",
+      "Red"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 229",
+        "sku": "SHRI-LGD-347",
+        "title": "Light Green Looped Bead Rings",
+        "color": "Light Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-347/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 261",
+        "sku": "SHRI-LGD-371",
+        "title": "Turquoise Looped Bead Circles",
+        "color": "Turquoise",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-371/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 262",
+        "sku": "SHRI-LGD-372",
+        "title": "Red Looped Bead Circles",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-372/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 32",
+    "design_group": "Design 32",
+    "theme": "Layered Petals",
+    "colors": [
+      "Sky Blue",
+      "White and Red",
+      "Sky Blue and Pink"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 247",
+        "sku": "SHRI-LGD-359",
+        "title": "Sky Blue Layered Petals",
+        "color": "Sky Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-359/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 248",
+        "sku": "SHRI-LGD-360",
+        "title": "White and Red Layered Petals",
+        "color": "White and Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-360/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 327",
+        "sku": "SHRI-LGD-431",
+        "title": "Sky Blue and Pink Layered Petals",
+        "color": "Sky Blue and Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-431/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 33",
+    "design_group": "Design 33",
+    "theme": "Layered Bead Rings",
+    "colors": [
+      "Green",
+      "Peach",
+      "Maroon",
+      "Pink"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 265",
+        "sku": "SHRI-LGD-375",
+        "title": "Green Layered Bead Rings",
+        "color": "Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-375/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 266",
+        "sku": "SHRI-LGD-376",
+        "title": "Peach Layered Bead Rings",
+        "color": "Peach",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-376/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 277",
+        "sku": "SHRI-LGD-387",
+        "title": "Maroon Layered Bead Rings",
+        "color": "Maroon",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-387/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 339",
+        "sku": "SHRI-LGD-439",
+        "title": "Pink Dense Bead Rings",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-439/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 341",
+        "sku": "SHRI-LGD-441",
+        "title": "Maroon Dense Bead Rings",
+        "color": "Maroon",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-441/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 34",
+    "design_group": "Design 34",
+    "theme": "Leaf Fans",
+    "colors": [
+      "Dark Green",
+      "Turquoise",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 275",
+        "sku": "SHRI-LGD-385",
+        "title": "Dark Green Red Leaf Fans",
+        "color": "Dark Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-385/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 276",
+        "sku": "SHRI-LGD-386",
+        "title": "Turquoise Red Leaf Fans",
+        "color": "Turquoise",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-386/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 283",
+        "sku": "SHRI-LGD-393",
+        "title": "Yellow Green Leaf Fans",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-393/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 35",
+    "design_group": "Design 35",
+    "theme": "Layered Petals",
+    "colors": [
+      "Green",
+      "Pink"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 286",
+        "sku": "SHRI-LGD-396",
+        "title": "Green Layered Petals",
+        "color": "Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-396/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 287",
+        "sku": "SHRI-LGD-397",
+        "title": "Pink Layered Petals",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-397/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 36",
+    "design_group": "Design 36",
+    "theme": "Gold Draped Medallions",
+    "colors": [
+      "White",
+      "Pink",
+      "Red",
+      "Maroon"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 298",
+        "sku": "SHRI-LGD-407",
+        "title": "White Gold Draped Medallions",
+        "color": "White",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-407/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 349",
+        "sku": "SHRI-LGD-447",
+        "title": "Pink Gold Flower Panels",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-447/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 350",
+        "sku": "SHRI-LGD-448",
+        "title": "Red Gold Flower Panels",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-448/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 351",
+        "sku": "SHRI-LGD-449",
+        "title": "Pink Gold Draped Flowers",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-449/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 352",
+        "sku": "SHRI-LGD-450",
+        "title": "Maroon Gold Draped Flowers",
+        "color": "Maroon",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-450/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 37",
+    "design_group": "Design 37",
+    "theme": "Pale Flower Clusters",
+    "colors": [
+      "Green",
+      "Mint Green",
+      "Slate Blue",
+      "Lavender",
+      "Pink",
+      "White",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 304",
+        "sku": "SHRI-LGD-413",
+        "title": "Green Pale Flower Clusters",
+        "color": "Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-413/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 377",
+        "sku": "SHRI-LGD-467",
+        "title": "Mint Green Pale Floral Rows",
+        "color": "Mint Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-467/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 378",
+        "sku": "SHRI-LGD-468",
+        "title": "Slate Blue Pale Floral Rows",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-468/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 380",
+        "sku": "SHRI-LGD-469",
+        "title": "Lavender Pale Floral Rows",
+        "color": "Lavender",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-469/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 381",
+        "sku": "SHRI-LGD-470",
+        "title": "Pink Pale Floral Rows",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-470/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 382",
+        "sku": "SHRI-LGD-471",
+        "title": "White Gold Floral Rows",
+        "color": "White",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-471/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 383",
+        "sku": "SHRI-LGD-472",
+        "title": "Yellow Silver Floral Rows",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-472/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 384",
+        "sku": "SHRI-LGD-473",
+        "title": "Pink Gold Floral Rows",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-473/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 38",
+    "design_group": "Design 38",
+    "theme": "Gold Square Accents",
+    "colors": [
+      "White",
+      "Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 306",
+        "sku": "SHRI-LGD-415",
+        "title": "White Gold Square Accents",
+        "color": "White",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-415/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 307",
+        "sku": "SHRI-LGD-416",
+        "title": "Yellow Gold Square Accents",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-416/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 39",
+    "design_group": "Design 39",
+    "theme": "Floral Ring Edge",
+    "colors": [
+      "Yellow",
+      "Mint Green",
+      "Slate Blue"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 319",
+        "sku": "SHRI-LGD-424",
+        "title": "Yellow Floral Ring Edge",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-424/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 321",
+        "sku": "SHRI-LGD-426",
+        "title": "Mint Green Floral Ring Edge",
+        "color": "Mint Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-426/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 322",
+        "sku": "SHRI-LGD-427",
+        "title": "Slate Blue Floral Ring Edge",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-427/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 40",
+    "design_group": "Design 40",
+    "theme": "Layered Flower",
+    "colors": [
+      "Green",
+      "Red and Yellow"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 324",
+        "sku": "SHRI-LGD-428",
+        "title": "Green Layered Flower",
+        "color": "Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-428/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 325",
+        "sku": "SHRI-LGD-429",
+        "title": "Red and Yellow Layered Flower",
+        "color": "Red and Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-429/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 41",
+    "design_group": "Design 41",
+    "theme": "Teardrop Flower Edge",
+    "colors": [
+      "White",
+      "Blue",
+      "Slate Blue"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 345",
+        "sku": "SHRI-LGD-443",
+        "title": "White Teardrop Flower Edge",
+        "color": "White",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-443/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 346",
+        "sku": "SHRI-LGD-444",
+        "title": "Blue Teardrop Flower Edge",
+        "color": "Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-444/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 347",
+        "sku": "SHRI-LGD-445",
+        "title": "Slate Blue Teardrop Flower Edge",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-445/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 42",
+    "design_group": "Design 42",
+    "theme": "Gold Teardrop Panels",
+    "colors": [
+      "Lavender",
+      "Mint Green",
+      "White",
+      "Pink",
+      "Slate Blue",
+      "Red"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 368",
+        "sku": "SHRI-LGD-461",
+        "title": "Lavender Gold Teardrop Panels",
+        "color": "Lavender",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-461/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 369",
+        "sku": "SHRI-LGD-462",
+        "title": "Mint Green Pink Teardrop Panels",
+        "color": "Mint Green",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-462/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 370",
+        "sku": "SHRI-LGD-463",
+        "title": "White Red Teardrop Panels",
+        "color": "White",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-463/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 372",
+        "sku": "SHRI-LGD-464",
+        "title": "Pink Gold Teardrop Panels",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-464/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 373",
+        "sku": "SHRI-LGD-465",
+        "title": "Slate Blue Gold Teardrop Panels",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-465/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 374",
+        "sku": "SHRI-LGD-466",
+        "title": "Red Gold Teardrop Panels",
+        "color": "Red",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-466/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 43",
+    "design_group": "Design 43",
+    "theme": "Swan Scallops",
+    "colors": [
+      "Slate Blue",
+      "Pink",
+      "Maroon"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 385",
+        "sku": "SHRI-LGD-474",
+        "title": "Slate Blue Swan Scallops",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-474/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 386",
+        "sku": "SHRI-LGD-475",
+        "title": "Pink Swan Scallops",
+        "color": "Pink",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-475/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 387",
+        "sku": "SHRI-LGD-476",
+        "title": "Maroon Swan Scallops",
+        "color": "Maroon",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-476/01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "Design 44",
+    "design_group": "Design 44",
+    "theme": "Peacock Teardrops",
+    "colors": [
+      "Yellow",
+      "Slate Blue"
+    ],
+    "min_price": 490,
+    "sizes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "slides": [
+      {
+        "product_id": "not_wear::Product 395",
+        "sku": "SHRI-LGD-477",
+        "title": "Yellow Peacock Teardrops",
+        "color": "Yellow",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-477/01.jpg"
+      },
+      {
+        "product_id": "not_wear::Product 397",
+        "sku": "SHRI-LGD-478",
+        "title": "Slate Blue Peacock Teardrops",
+        "color": "Slate Blue",
+        "min_price": 490,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "image_path": "media/not_wear_SHRI-LGD-478/01.jpg"
+      }
+    ]
+  }
+]

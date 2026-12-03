@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated Instagram daily poster (2 Posts + 1 Reel/day) via Official Graph API."""
+"""Automated Instagram daily poster (2 Colour-Variation Carousels/day) via Official Graph API."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from reel_maker import build_reel
 
 BASE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = BASE_DIR / "catalog.json"
+CAROUSELS_PATH = BASE_DIR / "carousels.json"
 STATE_PATH = BASE_DIR / "state.json"
 OUT_DIR = BASE_DIR / "out"
 
@@ -25,10 +26,45 @@ GRAPH_VERSION = os.getenv("IG_GRAPH_VERSION", "v21.0")
 GRAPH_BASE = f"https://graph.facebook.com/{GRAPH_VERSION}"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-HASHTAGS = (
-    "#LadduGopal #LadduGopalPoshak #KanhaJi #KanhaJiDress #ThakurJi #ThakurJiPoshak "
-    "#MRKDivine #BalGopal #KrishnaDress #LadduGopalShringar #GopalJi #DevotionalWear"
-)
+# Exact 5 high-intent niche hashtags (Instagram algorithm optimal)
+HASHTAGS_5 = [
+    "#LadduGopalPoshak",
+    "#KanhaJiDress",
+    "#ThakurJiShringar",
+    "#ShriGoriArts",
+    "#HandmadePoshak",
+]
+
+# Core devotional shopping SEO keywords pool (exact 25 selected per post)
+BASE_KEYWORDS = [
+    "Laddu Gopal poshak",
+    "Kanha ji dress",
+    "Thakur ji shringar",
+    "Bal Gopal vastra",
+    "handmade Laddu Gopal dress",
+    "designer Kanha ji poshak",
+    "Laddu Gopal ji clothes online",
+    "Thakur ji poshak collection",
+    "Gopal ji shringar dress",
+    "Janmashtami special poshak",
+    "Krishna ji poshak",
+    "Laddu Gopal winter summer dress",
+    "Shri Gori Arts poshak",
+    "MRK Divine Laddu Gopal",
+    "pure fabric Kanha ji dress",
+    "floral Laddu Gopal poshak",
+    "daily shringar Thakur ji dress",
+    "festive Laddu Gopal vastra",
+    "Laddu Gopal size 1 to 8 dress",
+    "Kanhaiya ji heavy poshak",
+    "Vrindavan style Laddu Gopal dress",
+    "boutique Thakur ji poshak",
+    "Laddu Gopal colourful dress",
+    "Bhagwan ji poshak online",
+    "Indian devotional idol dress",
+]
+
+SLIDE_EMOJIS = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"]
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -41,67 +77,110 @@ def save_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def build_caption(product: dict[str, Any], mode: str) -> str:
-    title = product.get("title", "Designer Laddu Gopal Poshak")
-    color = product.get("color", "")
-    sku = product.get("sku", "")
-    min_price = product.get("min_price", 490)
-    sizes = product.get("sizes") or [1, 2, 3, 4, 5, 6]
-    size_str = ", ".join(str(s) for s in sizes)
-    cat_label = "Murti Styling & Poshak" if product.get("category") == "wear" else "Designer Laddu Gopal Poshak"
+def build_25_keywords(theme: str, colors: list[str]) -> list[str]:
+    """Return an exact list of 25 unique SEO keywords tailored to the design & colours."""
+    dynamic: list[str] = []
+    clean_theme = theme.strip().lower()
+    if clean_theme:
+        dynamic.append(f"{clean_theme} Laddu Gopal poshak")
+    for c in colors[:4]:
+        cc = c.strip()
+        if cc:
+            dynamic.append(f"{cc} Laddu Gopal dress")
+            dynamic.append(f"{cc} Kanha ji poshak")
 
-    hook = (
-        f"✨ {title} — Shree Laddu Gopal Ji Poshak ✨"
-        if mode == "post"
-        else f"🎥 New Reel: {title} | {cat_label} ✨"
-    )
+    seen: set[str] = set()
+    final: list[str] = []
+    for kw in dynamic + BASE_KEYWORDS:
+        low = kw.lower()
+        if low not in seen:
+            seen.add(low)
+            final.append(kw)
+        if len(final) == 25:
+            break
+    return final
+
+
+def build_carousel_caption(carousel: dict[str, Any]) -> str:
+    """Build an engagement-focused Instagram caption with 5 hashtags and 25 SEO keywords."""
+    cid = carousel.get("id", "Designer Collection")
+    theme = carousel.get("theme", "Designer Poshak")
+    colors = carousel.get("colors", [])
+    slides = carousel.get("slides", [])
+    sizes = carousel.get("sizes") or [1, 2, 3, 4, 5, 6, 7, 8]
+    min_price = carousel.get("min_price", 490)
+    size_str = f"{min(sizes)} to {max(sizes)}" if len(sizes) > 1 else str(sizes[0])
+
+    slide_lines = []
+    for idx, sl in enumerate(slides):
+        num = SLIDE_EMOJIS[idx] if idx < len(SLIDE_EMOJIS) else f"{idx + 1}."
+        slide_lines.append(f"{num} {sl.get('color', 'Classic')} — SKU: {sl.get('sku', '')}")
+
+    keywords_25 = build_25_keywords(theme, colors)
+    assert len(HASHTAGS_5) == 5
+    assert len(keywords_25) == 25
+
     lines = [
-        hook,
+        f"राधे राधे! 🙏✨ एक ही पावन डिज़ाइन, {len(slides)} सुंदर रंगों में 👉 Swipe Karein!",
         "",
-        f"🌸 Color: {color}" if color else "🌸 Handcrafted Devotional Collection",
-        "💫 Thoughtfully crafted for daily Shringar & festive Darshan",
-        f"📏 Available Sizes: {size_str}",
-        f"💰 Starting at ₹{min_price} | SKU: {sku}",
+        f"🌸 {theme} Collection ({cid})",
+        "💫 लड्डू गोपाल जी के दैनिक श्रृंगार और उत्सव दर्शन के लिए हाथ से बनी प्रीमियम पोशाक।",
         "",
-        f'🛍️ To Order: DM us with SKU "{sku}" or visit the link in bio!',
+        "🎨 Colours in this Carousel:",
+        *slide_lines,
         "",
-        HASHTAGS,
+        f"📏 Available Sizes: {size_str} | 💰 Starting ₹{min_price}",
+        "💬 Aapke Lalla par kaunsa colour sabse pyaara lagega? Comment mein Slide No. batayein! 👇",
+        "🔖 Pasand aaye toh Save & Share zaroor karein!",
+        "🛍️ Order karne ke liye apna pasandida SKU likh kar DM karein.",
+        "",
+        " ".join(HASHTAGS_5),
+        "",
+        "Keywords: " + ", ".join(keywords_25),
     ]
     return "\n".join(lines)
 
 
-def pick_next_product(catalog: list[dict[str, Any]], state: dict[str, Any], mode: str) -> dict[str, Any]:
-    """Select next unposted product, alternating categories and avoiding same-day duplicates."""
-    key_field = "posted_posts" if mode == "post" else "posted_reels"
-    posted_ids = list(state.get(key_field, []))
-    posted_set = set(posted_ids)
+def build_reel_caption(product: dict[str, Any]) -> str:
+    title = product.get("title", "Designer Laddu Gopal Poshak")
+    color = product.get("color", "")
+    sku = product.get("sku", "")
+    min_price = product.get("min_price", 490)
+    sizes = product.get("sizes") or [1, 2, 3, 4, 5, 6, 7, 8]
+    size_str = f"{min(sizes)} to {max(sizes)}" if len(sizes) > 1 else str(sizes[0])
+    keywords_25 = build_25_keywords(title, [color] if color else [])
 
+    lines = [
+        f"राधे राधे! 🙏✨ {title} — Shree Laddu Gopal Ji Poshak ✨",
+        "",
+        f"🌸 Color: {color}" if color else "🌸 Handcrafted Devotional Collection",
+        f"📏 Available Sizes: {size_str} | 💰 Starting ₹{min_price} | SKU: {sku}",
+        f'🛍️ Order karne ke liye "{sku}" likh kar DM karein!',
+        "",
+        " ".join(HASHTAGS_5),
+        "",
+        "Keywords: " + ", ".join(keywords_25),
+    ]
+    return "\n".join(lines)
+
+
+def pick_next_carousel(carousels: list[dict[str, Any]], state: dict[str, Any]) -> dict[str, Any]:
+    posted_set = set(state.get("posted_carousels", []))
+    pool = [c for c in carousels if c["id"] not in posted_set]
+    if not pool:
+        state["posted_carousels"] = []
+        pool = list(carousels)
+    return pool[0]
+
+
+def pick_next_product(catalog: list[dict[str, Any]], state: dict[str, Any], mode: str) -> dict[str, Any]:
+    key_field = "posted_posts" if mode == "post" else "posted_reels"
+    posted_set = set(state.get(key_field, []))
     pool = [p for p in catalog if p["id"] not in posted_set]
     if not pool:
-        # Full cycle completed; start fresh
         state[key_field] = []
         pool = list(catalog)
-
-    # For reels, start from the middle/reverse or avoid matching today's posts
-    recent_today = {
-        h.get("product_id")
-        for h in state.get("history", [])[-4:]
-    }
-    non_recent = [p for p in pool if p["id"] not in recent_today]
-    candidates = non_recent or pool
-
-    # Alternate category (wear vs not_wear) relative to last run of this mode
-    last_cat = state.get(f"last_{mode}_category")
-    if last_cat:
-        alt = [p for p in candidates if p.get("category") != last_cat]
-        if alt:
-            return alt[0]
-
-    # For reels, reverse-order slightly if starting fresh so Reel & Post don't pick SKU #1 together
-    if mode == "reel" and not posted_ids and len(candidates) > 10:
-        return candidates[len(candidates) // 2]
-
-    return candidates[0]
+    return pool[0]
 
 
 def raw_github_url(rel_path: str) -> str:
@@ -137,36 +216,27 @@ def _wait_container(container_id: str, token: str, timeout_sec: int = 180) -> No
     raise TimeoutError(f"Timed out waiting for container {container_id}")
 
 
-def publish_post(product: dict[str, Any], caption: str, ig_user_id: str, token: str) -> str:
-    image_urls = [raw_github_url(im["path"]) for im in product.get("images", [])[:10]]
-    if not image_urls:
-        raise ValueError(f"No images for {product['id']}")
-
-    if len(image_urls) == 1:
-        c = _graph_post(
+def publish_carousel(image_urls: list[str], caption: str, ig_user_id: str, token: str) -> str:
+    if len(image_urls) < 2:
+        raise ValueError("Carousel requires at least 2 images")
+    children: list[str] = []
+    for url in image_urls[:10]:
+        child = _graph_post(
             f"{ig_user_id}/media",
-            {"image_url": image_urls[0], "caption": caption, "access_token": token},
+            {"image_url": url, "is_carousel_item": "true", "access_token": token},
         )
-        creation_id = c["id"]
-    else:
-        children: list[str] = []
-        for url in image_urls:
-            child = _graph_post(
-                f"{ig_user_id}/media",
-                {"image_url": url, "is_carousel_item": "true", "access_token": token},
-            )
-            children.append(child["id"])
-        parent = _graph_post(
-            f"{ig_user_id}/media",
-            {
-                "media_type": "CAROUSEL",
-                "children": ",".join(children),
-                "caption": caption,
-                "access_token": token,
-            },
-        )
-        creation_id = parent["id"]
+        children.append(child["id"])
 
+    parent = _graph_post(
+        f"{ig_user_id}/media",
+        {
+            "media_type": "CAROUSEL",
+            "children": ",".join(children),
+            "caption": caption,
+            "access_token": token,
+        },
+    )
+    creation_id = parent["id"]
     _wait_container(creation_id, token, timeout_sec=120)
     pub = _graph_post(
         f"{ig_user_id}/media_publish",
@@ -210,82 +280,78 @@ def publish_reel(video_path: Path, caption: str, ig_user_id: str, token: str) ->
     return str(pub["id"])
 
 
-def send_webhook(webhook_url: str, mode: str, product: dict[str, Any], caption: str) -> str:
-    payload = {
-        "mode": mode,
-        "sku": product.get("sku"),
-        "title": product.get("title"),
-        "color": product.get("color"),
-        "min_price": product.get("min_price"),
-        "caption": caption,
-        "image_urls": [raw_github_url(im["path"]) for im in product.get("images", [])],
-    }
-    resp = requests.post(webhook_url, json=payload, timeout=30)
-    if resp.status_code >= 400:
-        raise RuntimeError(f"Webhook failed ({resp.status_code}): {resp.text[:300]}")
-    return f"webhook:{resp.status_code}"
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description="MRK Divine Instagram Auto Poster")
-    parser.add_argument("--mode", choices=["post", "reel"], required=True)
+    parser = argparse.ArgumentParser(description="MRK Divine / Shri Gori Arts Instagram Auto Poster")
+    parser.add_argument("--mode", choices=["post", "carousel", "reel"], default="post")
     parser.add_argument("--dry-run", action="store_true", help="Preview only; do not call Instagram API or mutate state")
     args = parser.parse_args()
 
-    catalog = load_json(CATALOG_PATH, [])
-    if not catalog:
-        print("ERROR: catalog.json is empty or missing. Run prepare_media.py first.", file=sys.stderr)
-        return 1
-
-    state = load_json(STATE_PATH, {"posted_posts": [], "posted_reels": [], "history": []})
-    product = pick_next_product(catalog, state, args.mode)
-    caption = build_caption(product, args.mode)
+    mode = "post" if args.mode in ("post", "carousel") else "reel"
+    state = load_json(STATE_PATH, {"posted_carousels": [], "posted_posts": [], "posted_reels": [], "history": []})
 
     ig_user_id = os.getenv("IG_USER_ID", "").strip()
     ig_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
-    webhook_url = os.getenv("IG_WEBHOOK_URL", "").strip()
+    is_dry = args.dry_run or (not ig_user_id or not ig_token)
 
-    is_dry = args.dry_run or (not webhook_url and (not ig_user_id or not ig_token))
+    if mode == "post":
+        carousels = load_json(CAROUSELS_PATH, [])
+        if not carousels:
+            print("ERROR: carousels.json is empty or missing. Run build_carousels.py first.", file=sys.stderr)
+            return 1
 
-    print(f"=== MRK DIVINE IG AUTOPOST ({args.mode.upper()}) ===")
-    print(f"Selected: {product['id']} | {product['title']} | SKU: {product['sku']}")
-    print("Image URLs:")
-    for im in product.get("images", []):
-        print(" -", raw_github_url(im["path"]))
-    print("\nCaption:\n" + caption + "\n")
+        carousel = pick_next_carousel(carousels, state)
+        image_urls = [raw_github_url(sl["image_path"]) for sl in carousel["slides"]]
+        caption = build_carousel_caption(carousel)
 
-    reel_file: Path | None = None
-    if args.mode == "reel":
-        OUT_DIR.mkdir(parents=True, exist_ok=True)
-        reel_file = OUT_DIR / f"reel_{product['key']}.mp4"
-        print(f"Rendering 9:16 Reel -> {reel_file} ...")
-        build_reel(product, BASE_DIR, reel_file)
-        print(f"Reel ready ({reel_file.stat().st_size / (1024 * 1024):.2f} MB)")
+        print("=== COLOUR-VARIATION CAROUSEL (BG STYLED ONLY) ===")
+        print(f"Design: {carousel['id']} | Theme: {carousel['theme']} | Slides: {len(image_urls)}")
+        for url in image_urls:
+            print(" -", url)
+        print("\nCaption:\n" + caption + "\n")
 
-    if is_dry:
-        print(
-            "\nDRY RUN: IG_USER_ID / IG_ACCESS_TOKEN (or IG_WEBHOOK_URL) not configured yet.\n"
-            "Add them in GitHub Repo -> Settings -> Secrets and variables -> Actions to go live 24x7."
+        if is_dry:
+            print("DRY RUN: No live Instagram post was created.")
+            return 0
+
+        media_id = publish_carousel(image_urls, caption, ig_user_id, ig_token)
+        state.setdefault("posted_carousels", []).append(carousel["id"])
+        state.setdefault("history", []).append(
+            {
+                "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
+                "mode": "carousel",
+                "carousel_id": carousel["id"],
+                "skus": [sl["sku"] for sl in carousel["slides"]],
+                "media_id": media_id,
+            }
         )
+        state["history"] = state["history"][-200:]
+        save_json(STATE_PATH, state)
+        print(f"SUCCESS: Published carousel -> media_id={media_id}")
         return 0
 
-    if ig_user_id and ig_token:
-        if args.mode == "post":
-            media_id = publish_post(product, caption, ig_user_id, ig_token)
-        else:
-            assert reel_file is not None
-            media_id = publish_reel(reel_file, caption, ig_user_id, ig_token)
-    else:
-        media_id = send_webhook(webhook_url, args.mode, product, caption)
+    # Manual Reel mode (only when explicitly requested)
+    catalog = load_json(CATALOG_PATH, [])
+    if not catalog:
+        print("ERROR: catalog.json missing.", file=sys.stderr)
+        return 1
+    product = pick_next_product(catalog, state, "reel")
+    caption = build_reel_caption(product)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    reel_file = OUT_DIR / f"reel_{product['key']}.mp4"
+    build_reel(product, BASE_DIR, reel_file)
+    print(f"Reel ready: {reel_file} ({reel_file.stat().st_size / (1024 * 1024):.2f} MB)")
+    print("\nCaption:\n" + caption + "\n")
 
-    # Record success in state.json
-    key_field = "posted_posts" if args.mode == "post" else "posted_reels"
-    state.setdefault(key_field, []).append(product["id"])
-    state[f"last_{args.mode}_category"] = product.get("category")
+    if is_dry:
+        print("DRY RUN: No live Reel was published.")
+        return 0
+
+    media_id = publish_reel(reel_file, caption, ig_user_id, ig_token)
+    state.setdefault("posted_reels", []).append(product["id"])
     state.setdefault("history", []).append(
         {
             "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
-            "mode": args.mode,
+            "mode": "reel",
             "product_id": product["id"],
             "sku": product["sku"],
             "media_id": media_id,
@@ -293,7 +359,7 @@ def main() -> int:
     )
     state["history"] = state["history"][-200:]
     save_json(STATE_PATH, state)
-    print(f"SUCCESS: Published {args.mode} -> media_id={media_id}")
+    print(f"SUCCESS: Published reel -> media_id={media_id}")
     return 0
 
 

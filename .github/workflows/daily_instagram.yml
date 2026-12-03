@@ -1,27 +1,25 @@
-name: Daily Instagram Auto-Post (2 Posts + 1 Reel)
+name: Daily Instagram Auto-Post (2 Colour-Variation Carousels)
 
 on:
   schedule:
-    # 09:00 AM IST (03:30 UTC) -> Morning Carousel Post
-    - cron: "30 3 * * *"
-    # 04:00 PM IST (10:30 UTC) -> Daily Product Reel
-    - cron: "30 10 * * *"
-    # 08:30 PM IST (15:00 UTC) -> Evening Carousel Post
-    - cron: "0 15 * * *"
+    # 08:00 AM IST (02:30 UTC) -> Morning Same-Design Colour Variations Carousel
+    - cron: "30 2 * * *"
+    # 07:00 PM IST (13:30 UTC) -> Evening Same-Design Colour Variations Carousel
+    - cron: "30 13 * * *"
   workflow_dispatch:
     inputs:
       mode:
         description: "Content type to publish"
         required: true
-        default: "reel"
+        default: "post"
         type: choice
         options:
           - post
           - reel
       dry_run:
-        description: "Preview & generate Reel without posting to Instagram"
+        description: "Preview only without posting to Instagram"
         required: false
-        default: false
+        default: true
         type: boolean
 
 permissions:
@@ -39,7 +37,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg (only needed if manually triggered with mode=reel)
+        if: inputs.mode == 'reel'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
@@ -47,31 +46,20 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Determine mode (post vs reel)
-        id: pick
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "30 10 * * *" ]; then
-            echo "mode=reel" >> "$GITHUB_OUTPUT"
-          else
-            echo "mode=post" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Run Instagram auto-poster
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_WEBHOOK_URL: ${{ secrets.IG_WEBHOOK_URL }}
         run: |
+          MODE="${{ inputs.mode || 'post' }}"
           EXTRA=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             EXTRA="--dry-run"
           fi
-          python ig_poster.py --mode "${{ steps.pick.outputs.mode }}" $EXTRA
+          python ig_poster.py --mode "$MODE" $EXTRA
 
       - name: Upload generated Reel preview artifact
-        if: steps.pick.outputs.mode == 'reel'
+        if: inputs.mode == 'reel'
         uses: actions/upload-artifact@v4
         with:
           name: generated-reel-${{ github.run_number }}
