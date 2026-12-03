@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated Instagram daily poster (2 Colour-Variation Carousels/day) via Official Graph API."""
+"""Automated Instagram + Facebook Page daily poster (8 AM Reel + 7 PM Carousel)."""
 
 from __future__ import annotations
 
@@ -14,16 +14,13 @@ from typing import Any
 
 import requests
 
-from reel_maker import build_reel
-
 BASE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = BASE_DIR / "catalog.json"
 CAROUSELS_PATH = BASE_DIR / "carousels.json"
 REELS_QUEUE_PATH = BASE_DIR / "reels_queue.json"
 STATE_PATH = BASE_DIR / "state.json"
-OUT_DIR = BASE_DIR / "out"
 
-GRAPH_VERSION = os.getenv("IG_GRAPH_VERSION", "v21.0")
+GRAPH_VERSION = os.getenv("IG_GRAPH_VERSION", "v22.0")
 GRAPH_BASE = f"https://graph.facebook.com/{GRAPH_VERSION}"
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -34,6 +31,18 @@ HASHTAGS_5 = [
     "#ThakurJiShringar",
     "#ShriGoriArts",
     "#HandmadePoshak",
+]
+
+# Curated devotional Krishna / Vrindavan / Bansuri tracks verified in Meta ig_audio API
+NICHE_AUDIO_TRACKS = [
+    {"audio_id": "191366358729796", "title": "Nanda Gopa", "artist": "Vijay Karthigeyan"},
+    {"audio_id": "517243736060681", "title": "Yashoda", "artist": "Vijay Karthigeyan"},
+    {"audio_id": "653398661798522", "title": "Murari Matha", "artist": "Vijay Karthigeyan"},
+    {"audio_id": "949935118678174", "title": "Brindavan To Brooklyn", "artist": "Janapriyan Levine"},
+    {"audio_id": "534555938556909", "title": "Haare Haare (Instrumental)", "artist": "Janapriyan Levine"},
+    {"audio_id": "1803923983802801", "title": "Om", "artist": "stereogully"},
+    {"audio_id": "226065877006928", "title": "Vayam", "artist": "Satish Raghunathan"},
+    {"audio_id": "1310837464075668", "title": "Raghupati Raghav", "artist": "stereogully"},
 ]
 
 # Core devotional shopping SEO keywords pool (exact 25 selected per post)
@@ -103,7 +112,7 @@ def build_25_keywords(theme: str, colors: list[str]) -> list[str]:
 
 
 def build_carousel_caption(carousel: dict[str, Any]) -> str:
-    """Build an engagement-focused Instagram caption with 5 hashtags and 25 SEO keywords."""
+    """Build an engagement-focused Instagram/FB caption with 5 hashtags and 25 SEO keywords."""
     cid = carousel.get("id", "Designer Collection")
     theme = carousel.get("theme", "Designer Poshak")
     colors = carousel.get("colors", [])
@@ -184,6 +193,11 @@ def pick_next_reel(reels_queue: list[dict[str, Any]], state: dict[str, Any]) -> 
     return pool[0] if pool else None
 
 
+def pick_niche_audio(state: dict[str, Any]) -> dict[str, str]:
+    idx = len(state.get("posted_reels", [])) % len(NICHE_AUDIO_TRACKS)
+    return NICHE_AUDIO_TRACKS[idx]
+
+
 def raw_github_url(rel_path: str) -> str:
     repo = os.getenv("GITHUB_REPOSITORY", "Mohnish989/mrk-divine-ig-autopost")
     branch = os.getenv("GITHUB_REF_NAME", "main")
@@ -246,18 +260,42 @@ def publish_carousel(image_urls: list[str], caption: str, ig_user_id: str, token
     return str(pub["id"])
 
 
-def publish_reel(video_path: Path, caption: str, ig_user_id: str, token: str) -> str:
+def publish_reel(
+    video_path: Path,
+    caption: str,
+    ig_user_id: str,
+    token: str,
+    audio_track: dict[str, str] | None = None,
+) -> str:
     file_size = video_path.stat().st_size
-    init_res = _graph_post(
-        f"{ig_user_id}/media",
-        {
-            "upload_type": "resumable",
-            "media_type": "REELS",
-            "caption": caption,
-            "share_to_feed": "true",
-            "access_token": token,
-        },
-    )
+    base_payload: dict[str, Any] = {
+        "upload_type": "resumable",
+        "media_type": "REELS",
+        "caption": caption,
+        "share_to_feed": "true",
+        "access_token": token,
+    }
+
+    init_res: dict[str, Any] | None = None
+    if audio_track:
+        payload_with_audio = dict(base_payload)
+        payload_with_audio["audio_configuration"] = json.dumps(
+            {
+                "audio_id": audio_track["audio_id"],
+                "audio_volume": 85,
+                "video_volume": 25,
+                "should_loop_audio": True,
+            }
+        )
+        try:
+            init_res = _graph_post(f"{ig_user_id}/media", payload_with_audio)
+            print(f"Attached IG Audio: {audio_track['title']} ({audio_track['audio_id']})")
+        except RuntimeError as exc:
+            print(f"WARN audio_configuration rejected, falling back to video audio: {exc}")
+
+    if init_res is None:
+        init_res = _graph_post(f"{ig_user_id}/media", base_payload)
+
     container_id = init_res["id"]
     upload_uri = init_res.get("uri", f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{container_id}")
 
@@ -281,16 +319,72 @@ def publish_reel(video_path: Path, caption: str, ig_user_id: str, token: str) ->
     return str(pub["id"])
 
 
+def crosspost_fb_carousel(image_urls: list[str], caption: str, fb_page_id: str, token: str) -> str | None:
+    """Best-effort multi-photo post to the linked Facebook Page (requires pages_manage_posts)."""
+    try:
+        attached: dict[str, str] = {}
+        for idx, url in enumerate(image_urls[:10]):
+            ph = _graph_post(
+                f"{fb_page_id}/photos",
+                {"url": url, "published": "false", "access_token": token},
+            )
+            attached[f"attached_media[{idx}]"] = json.dumps({"media_fbid": ph["id"]})
+        post_data: dict[str, Any] = {"message": caption, "access_token": token, **attached}
+        res = _graph_post(f"{fb_page_id}/feed", post_data)
+        return str(res.get("id"))
+    except Exception as exc:
+        print(f"INFO Facebook Page Carousel cross-post skipped: {exc}")
+        return None
+
+
+def crosspost_fb_reel(video_path: Path, caption: str, fb_page_id: str, token: str) -> str | None:
+    """Best-effort Reel upload to the linked Facebook Page (requires pages_manage_posts)."""
+    try:
+        file_size = video_path.stat().st_size
+        start = _graph_post(
+            f"{fb_page_id}/video_reels",
+            {"upload_phase": "start", "access_token": token},
+        )
+        video_id = start["video_id"]
+        upload_url = start.get("upload_url", f"https://rupload.facebook.com/video-upload/{GRAPH_VERSION}/{video_id}")
+        headers = {
+            "Authorization": f"OAuth {token}",
+            "offset": "0",
+            "file_size": str(file_size),
+            "Content-Type": "application/octet-stream",
+        }
+        with video_path.open("rb") as fh:
+            up = requests.post(upload_url, headers=headers, data=fh.read(), timeout=180)
+        if up.status_code >= 400:
+            raise RuntimeError(f"FB video upload failed ({up.status_code}): {up.text[:300]}")
+
+        fin = _graph_post(
+            f"{fb_page_id}/video_reels",
+            {
+                "upload_phase": "finish",
+                "video_id": video_id,
+                "video_state": "PUBLISHED",
+                "description": caption,
+                "access_token": token,
+            },
+        )
+        return str(fin.get("video_id") or video_id)
+    except Exception as exc:
+        print(f"INFO Facebook Page Reel cross-post skipped: {exc}")
+        return None
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="MRK Divine / Shri Gori Arts Instagram Auto Poster")
+    parser = argparse.ArgumentParser(description="MRK Divine / Shri Gori Arts Instagram + FB Auto Poster")
     parser.add_argument("--mode", choices=["post", "carousel", "reel", "reel_or_post"], default="post")
-    parser.add_argument("--dry-run", action="store_true", help="Preview only; do not call Instagram API or mutate state")
+    parser.add_argument("--dry-run", action="store_true", help="Preview only; do not call Meta API or mutate state")
     args = parser.parse_args()
 
     state = load_json(STATE_PATH, {"posted_carousels": [], "posted_posts": [], "posted_reels": [], "history": []})
 
     ig_user_id = os.getenv("IG_USER_ID", "").strip()
     ig_token = os.getenv("IG_ACCESS_TOKEN", "").strip()
+    fb_page_id = os.getenv("FB_PAGE_ID", "").strip()
     is_dry = args.dry_run or (not ig_user_id or not ig_token)
 
     mode = args.mode
@@ -322,10 +416,12 @@ def main() -> int:
         print("\nCaption:\n" + caption + "\n")
 
         if is_dry:
-            print("DRY RUN: No live Instagram post was created.")
+            print("DRY RUN: No live Instagram/FB post was created.")
             return 0
 
         media_id = publish_carousel(image_urls, caption, ig_user_id, ig_token)
+        fb_post_id = crosspost_fb_carousel(image_urls, caption, fb_page_id, ig_token) if fb_page_id else None
+
         state.setdefault("posted_carousels", []).append(carousel["id"])
         state.setdefault("history", []).append(
             {
@@ -334,14 +430,15 @@ def main() -> int:
                 "carousel_id": carousel["id"],
                 "skus": [sl["sku"] for sl in carousel["slides"]],
                 "media_id": media_id,
+                "fb_post_id": fb_post_id,
             }
         )
         state["history"] = state["history"][-200:]
         save_json(STATE_PATH, state)
-        print(f"SUCCESS: Published carousel -> media_id={media_id}")
+        print(f"SUCCESS: Published carousel -> ig_media_id={media_id} | fb_post_id={fb_post_id}")
         return 0
 
-    # Real making Reels mode (from reels_queue.json)
+    # Real making Reels mode (from reels_queue.json) with niche devotional ig_audio
     reels_queue = load_json(REELS_QUEUE_PATH, [])
     if not reels_queue:
         print("ERROR: reels_queue.json missing. Run build_reels_queue.py first.", file=sys.stderr)
@@ -357,16 +454,20 @@ def main() -> int:
         print(f"ERROR: Video file missing: {reel_file}", file=sys.stderr)
         return 1
 
+    audio_track = pick_niche_audio(state)
     caption = build_reel_caption(reel_item)
     print("=== MAKING REEL (FROM 01 LATEST MAKING REELS) ===")
     print(f"Reel: {reel_item['sku']} | {reel_item['title']} | File: {reel_item['video_path']} ({reel_file.stat().st_size / (1024 * 1024):.2f} MB)")
+    print(f"Niche Music Track: {audio_track['title']} by {audio_track['artist']} (audio_id={audio_track['audio_id']})")
     print("\nCaption:\n" + caption + "\n")
 
     if is_dry:
         print("DRY RUN: No live Reel was published.")
         return 0
 
-    media_id = publish_reel(reel_file, caption, ig_user_id, ig_token)
+    media_id = publish_reel(reel_file, caption, ig_user_id, ig_token, audio_track=audio_track)
+    fb_video_id = crosspost_fb_reel(reel_file, caption, fb_page_id, ig_token) if fb_page_id else None
+
     state.setdefault("posted_reels", []).append(reel_item["id"])
     state.setdefault("history", []).append(
         {
@@ -374,12 +475,14 @@ def main() -> int:
             "mode": "reel",
             "sku": reel_item["sku"],
             "video_path": reel_item["video_path"],
+            "audio": audio_track,
             "media_id": media_id,
+            "fb_video_id": fb_video_id,
         }
     )
     state["history"] = state["history"][-200:]
     save_json(STATE_PATH, state)
-    print(f"SUCCESS: Published reel -> media_id={media_id}")
+    print(f"SUCCESS: Published reel -> ig_media_id={media_id} | fb_video_id={fb_video_id}")
     return 0
 
 
