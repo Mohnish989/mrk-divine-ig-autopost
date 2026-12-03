@@ -1,19 +1,22 @@
-name: Daily Instagram Auto-Post (8 AM Reel + 7 PM Carousel)
+name: Daily Instagram Auto-Post (8 AM Reel + 7 PM Carousel + Boss Watchdog)
 
 on:
   schedule:
-    # 08:00 AM IST (02:30 UTC) -> Making Reel (auto-switches to Colour Carousel once all 10 Reels finish)
-    - cron: "30 2 * * *"
-    # 07:00 PM IST (13:30 UTC) -> Same-Design Colour-Variation Carousel (bg wali images)
-    - cron: "30 13 * * *"
+    # 08:02 AM IST (02:32 UTC) -> Morning Making Reel (switches to Carousel after all Reels finish)
+    - cron: "32 2 * * *"
+    # 07:02 PM IST (13:32 UTC) -> Evening Same-Design Colour-Variation Carousel
+    - cron: "32 13 * * *"
+    # Boss Watchdog (IST: 08:49, 10:49, 12:49, 14:49, 16:49, 19:49, 21:49) -> catches any missed slot
+    - cron: "19 3,5,7,9,11,14,16 * * *"
   workflow_dispatch:
     inputs:
       mode:
         description: "Content type to publish"
         required: true
-        default: "post"
+        default: "boss"
         type: choice
         options:
+          - boss
           - post
           - reel
           - reel_or_post
@@ -46,10 +49,12 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "30 2 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "32 2 * * *" ]; then
             echo "mode=reel_or_post" >> "$GITHUB_OUTPUT"
-          else
+          elif [ "${{ github.event.schedule }}" = "32 13 * * *" ]; then
             echo "mode=post" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=boss" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run Instagram auto-poster

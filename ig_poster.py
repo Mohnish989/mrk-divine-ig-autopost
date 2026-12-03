@@ -374,9 +374,35 @@ def crosspost_fb_reel(video_path: Path, caption: str, fb_page_id: str, token: st
         return None
 
 
+def _today_completed_slots(state: dict[str, Any], now_ist: datetime) -> set[str]:
+    """Return slots ('morning', 'evening') already posted today in IST."""
+    today = now_ist.strftime("%Y-%m-%d")
+    done: set[str] = set()
+    for entry in state.get("history", []):
+        ts_raw = entry.get("timestamp_ist", "")
+        if not ts_raw.startswith(today):
+            continue
+        slot = entry.get("slot")
+        if slot in ("morning", "evening"):
+            done.add(slot)
+            continue
+        # Back-compat for entries created before explicit slot field
+        try:
+            dt = datetime.fromisoformat(ts_raw)
+        except ValueError:
+            continue
+        if entry.get("mode") == "reel" and dt.hour >= 8:
+            done.add("morning")
+        elif entry.get("mode") == "carousel" and dt.hour >= 19:
+            done.add("evening")
+        elif entry.get("mode") == "carousel" and dt.hour >= 8:
+            done.add("morning")
+    return done
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="MRK Divine / Shri Gori Arts Instagram + FB Auto Poster")
-    parser.add_argument("--mode", choices=["post", "carousel", "reel", "reel_or_post"], default="post")
+    parser.add_argument("--mode", choices=["post", "carousel", "reel", "reel_or_post", "boss"], default="post")
     parser.add_argument("--dry-run", action="store_true", help="Preview only; do not call Meta API or mutate state")
     args = parser.parse_args()
 
@@ -387,7 +413,29 @@ def main() -> int:
     fb_page_id = os.getenv("FB_PAGE_ID", "").strip()
     is_dry = args.dry_run or (not ig_user_id or not ig_token)
 
+    now_ist = datetime.now(IST)
     mode = args.mode
+    slot_name = "manual"
+
+    if mode == "boss":
+        done_slots = _today_completed_slots(state, now_ist)
+        print(f"=== BOSS WATCHDOG ({now_ist.strftime('%Y-%m-%d %H:%M IST')}) | Done today: {sorted(done_slots)} ===")
+        if now_ist.hour >= 8 and "morning" not in done_slots:
+            print("BOSS: Morning slot (>= 08:00 IST) pending -> running morning slot now.")
+            mode = "reel_or_post"
+            slot_name = "morning"
+        elif now_ist.hour >= 19 and "evening" not in done_slots:
+            print("BOSS: Evening slot (>= 19:00 IST) pending -> running evening Carousel now.")
+            mode = "post"
+            slot_name = "evening"
+        else:
+            print("BOSS CHECK: All due slots for today are already completed. Nothing to do.")
+            return 0
+    elif mode == "reel_or_post":
+        slot_name = "morning"
+    elif mode in ("post", "carousel"):
+        slot_name = "evening"
+
     if mode == "reel_or_post":
         reels_queue = load_json(REELS_QUEUE_PATH, [])
         next_reel = pick_next_reel(reels_queue, state) if reels_queue else None
@@ -426,6 +474,7 @@ def main() -> int:
         state.setdefault("history", []).append(
             {
                 "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
+                "slot": slot_name,
                 "mode": "carousel",
                 "carousel_id": carousel["id"],
                 "skus": [sl["sku"] for sl in carousel["slides"]],
@@ -472,6 +521,7 @@ def main() -> int:
     state.setdefault("history", []).append(
         {
             "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
+            "slot": slot_name,
             "mode": "reel",
             "sku": reel_item["sku"],
             "video_path": reel_item["video_path"],
