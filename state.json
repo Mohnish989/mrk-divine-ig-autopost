@@ -1,6 +1,8 @@
 {
   "posted_posts": [],
-  "posted_reels": [],
+  "posted_reels": [
+    "SHRI-LGD-002"
+  ],
   "history": [
     {
       "timestamp_ist": "2026-12-03T06:35:04+05:30",
@@ -8,6 +10,13 @@
       "product_id": "not_wear::Product 295",
       "sku": "SHRI-LGD-405",
       "media_id": "18200286790402903"
+    },
+    {
+      "timestamp_ist": "2026-12-03T17:43:16+05:30",
+      "mode": "reel",
+      "sku": "SHRI-LGD-002",
+      "video_path": "reels/SHRI-LGD-002_MAKING_FULL_PRODUCT_END_10S_V3.mp4",
+      "media_id": "17999709546058556"
     }
   ],
   "last_reel_category": "not_wear"
