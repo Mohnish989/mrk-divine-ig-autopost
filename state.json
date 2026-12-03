@@ -1,5 +1,16 @@
 {
   "posted_posts": [],
-  "posted_reels": [],
-  "history": []
+  "posted_reels": [
+    "not_wear::Product 295"
+  ],
+  "history": [
+    {
+      "timestamp_ist": "2026-12-03T06:35:04+05:30",
+      "mode": "reel",
+      "product_id": "not_wear::Product 295",
+      "sku": "SHRI-LGD-405",
+      "media_id": "18200286790402903"
+    }
+  ],
+  "last_reel_category": "not_wear"
 }
