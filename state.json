@@ -2,7 +2,8 @@
   "posted_posts": [],
   "posted_reels": [
     "SHRI-LGD-002",
-    "SHRI-LGD-005"
+    "SHRI-LGD-005",
+    "SHRI-LGD-006"
   ],
   "history": [
     {
@@ -43,6 +44,20 @@
         "artist": "Vijay Karthigeyan"
       },
       "media_id": "18117733388126985",
+      "fb_video_id": null
+    },
+    {
+      "timestamp_ist": "2026-12-04T19:14:14+05:30",
+      "slot": "morning",
+      "mode": "reel",
+      "sku": "SHRI-LGD-006",
+      "video_path": "reels/SHRI-LGD-006_MAKING_15S.mp4",
+      "audio": {
+        "audio_id": "653398661798522",
+        "title": "Murari Matha",
+        "artist": "Vijay Karthigeyan"
+      },
+      "media_id": "18125373674078145",
       "fb_video_id": null
     }
   ],
