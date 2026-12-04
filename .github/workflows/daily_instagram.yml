@@ -49,10 +49,6 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "32 2 * * *" ]; then
-            echo "mode=reel_or_post" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "32 13 * * *" ]; then
-            echo "mode=post" >> "$GITHUB_OUTPUT"
           else
             echo "mode=boss" >> "$GITHUB_OUTPUT"
           fi
