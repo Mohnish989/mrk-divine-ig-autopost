@@ -59,10 +59,23 @@
       },
       "media_id": "18125373674078145",
       "fb_video_id": null
+    },
+    {
+      "timestamp_ist": "2026-12-04T23:33:36+05:30",
+      "slot": "evening",
+      "mode": "carousel",
+      "carousel_id": "Design 02",
+      "skus": [
+        "SHRI-LGD-172",
+        "SHRI-LGD-173"
+      ],
+      "media_id": "18098773502404676",
+      "fb_post_id": null
     }
   ],
   "last_reel_category": "not_wear",
   "posted_carousels": [
-    "Design 01"
+    "Design 01",
+    "Design 02"
   ]
 }
