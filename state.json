@@ -1,7 +1,8 @@
 {
   "posted_posts": [],
   "posted_reels": [
-    "SHRI-LGD-002"
+    "SHRI-LGD-002",
+    "SHRI-LGD-005"
   ],
   "history": [
     {
@@ -29,6 +30,20 @@
       ],
       "media_id": "18128129191706485",
       "fb_post_id": null
+    },
+    {
+      "timestamp_ist": "2026-12-04T14:28:25+05:30",
+      "slot": "morning",
+      "mode": "reel",
+      "sku": "SHRI-LGD-005",
+      "video_path": "reels/SHRI-LGD-005_MAKING_15S.mp4",
+      "audio": {
+        "audio_id": "517243736060681",
+        "title": "Yashoda",
+        "artist": "Vijay Karthigeyan"
+      },
+      "media_id": "18117733388126985",
+      "fb_video_id": null
     }
   ],
   "last_reel_category": "not_wear",
