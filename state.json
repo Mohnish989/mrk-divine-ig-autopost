@@ -3,7 +3,8 @@
   "posted_reels": [
     "SHRI-LGD-002",
     "SHRI-LGD-005",
-    "SHRI-LGD-006"
+    "SHRI-LGD-006",
+    "SHRI-LGD-007"
   ],
   "history": [
     {
@@ -71,6 +72,20 @@
       ],
       "media_id": "18098773502404676",
       "fb_post_id": null
+    },
+    {
+      "timestamp_ist": "2026-12-05T16:30:48+05:30",
+      "slot": "morning",
+      "mode": "reel",
+      "sku": "SHRI-LGD-007",
+      "video_path": "reels/SHRI-LGD-007_MAKING_15S.mp4",
+      "audio": {
+        "audio_id": "949935118678174",
+        "title": "Brindavan To Brooklyn",
+        "artist": "Janapriyan Levine"
+      },
+      "media_id": "18121194007795667",
+      "fb_video_id": null
     }
   ],
   "last_reel_category": "not_wear",
