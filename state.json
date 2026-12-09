@@ -7,7 +7,8 @@
     "SHRI-LGD-007",
     "SHRI-LGD-008",
     "SHRI-LGD-009",
-    "SHRI-LGD-010"
+    "SHRI-LGD-010",
+    "SHRI-LGD-011"
   ],
   "history": [
     {
@@ -156,6 +157,20 @@
       ],
       "media_id": "18020063777991494",
       "fb_post_id": null
+    },
+    {
+      "timestamp_ist": "2026-12-09T20:45:40+05:30",
+      "slot": "morning",
+      "mode": "reel",
+      "sku": "SHRI-LGD-011",
+      "video_path": "reels/SHRI-LGD-011_MAKING_15S.mp4",
+      "audio": {
+        "audio_id": "1310837464075668",
+        "title": "Raghupati Raghav",
+        "artist": "stereogully"
+      },
+      "media_id": "17897798079456371",
+      "fb_video_id": null
     }
   ],
   "last_reel_category": "not_wear",
