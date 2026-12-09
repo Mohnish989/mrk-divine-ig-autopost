@@ -179,8 +179,16 @@ def build_reel(product: dict[str, Any], base_dir: Path, output_mp4: Path) -> Pat
         for fp in frame_paths:
             cmd.extend(["-loop", "1", "-t", f"{SLIDE_SECONDS:.2f}", "-i", str(fp)])
 
-        # Silent stereo audio track so Instagram Reels always receives valid AAC audio
-        cmd.extend(["-f", "lavfi", "-t", f"{total_dur:.2f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
+        # Pick a viral Krishna bhajan track from audio/*.m4a if available; fallback to silent AAC
+        audio_dir = base_dir / "audio"
+        audio_files = sorted(audio_dir.glob("*.m4a")) + sorted(audio_dir.glob("*.mp3")) if audio_dir.exists() else []
+        chosen_audio: Path | None = None
+        if audio_files:
+            sku_num = sum(ord(ch) for ch in str(product.get("sku", product.get("id", "0"))))
+            chosen_audio = audio_files[sku_num % len(audio_files)]
+            cmd.extend(["-stream_loop", "-1", "-t", f"{total_dur:.2f}", "-i", str(chosen_audio)])
+        else:
+            cmd.extend(["-f", "lavfi", "-t", f"{total_dur:.2f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
 
         filter_parts: list[str] = []
         fade_d = 0.45

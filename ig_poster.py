@@ -268,6 +268,7 @@ def publish_reel(
     audio_track: dict[str, str] | None = None,
     video_url: str | None = None,
 ) -> str:
+    # Option 1 (default): Reels carry baked-in viral Krishna bhajan audio, so pass audio_track=None unless USE_META_AUDIO=true
     file_size = video_path.stat().st_size
     used_remote_url = False
     init_res: dict[str, Any] | None = None
@@ -529,11 +530,15 @@ def main() -> int:
         print(f"ERROR: Video file missing: {reel_file}", file=sys.stderr)
         return 1
 
-    audio_track = pick_niche_audio(state)
+    use_meta_audio = os.getenv("USE_META_AUDIO", "").strip().lower() in ("1", "true", "yes")
+    audio_track = pick_niche_audio(state) if use_meta_audio else None
     caption = build_reel_caption(reel_item)
     print("=== MAKING REEL (FROM 01 LATEST MAKING REELS) ===")
     print(f"Reel: {reel_item['sku']} | {reel_item['title']} | File: {reel_item['video_path']} ({reel_file.stat().st_size / (1024 * 1024):.2f} MB)")
-    print(f"Niche Music Track: {audio_track['title']} by {audio_track['artist']} (audio_id={audio_track['audio_id']})")
+    if audio_track:
+        print(f"Niche Music Track: {audio_track['title']} by {audio_track['artist']} (audio_id={audio_track['audio_id']})")
+    else:
+        print("Audio Mode: Option 1 (Baked-in Viral Krishna Bhajan Audio)")
     print("\nCaption:\n" + caption + "\n")
 
     if is_dry:
@@ -558,7 +563,7 @@ def main() -> int:
             "mode": "reel",
             "sku": reel_item["sku"],
             "video_path": reel_item["video_path"],
-            "audio": audio_track,
+            "audio": audio_track or {"mode": "baked_viral_krishna_bhajan"},
             "media_id": media_id,
             "fb_video_id": fb_video_id,
         }
