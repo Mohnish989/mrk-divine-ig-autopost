@@ -16,6 +16,7 @@ from typing import Any
 import requests
 
 from reel_maker import build_collection_highlight_reel
+from youtube_poster import crosspost_youtube_short
 
 BASE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = BASE_DIR / "catalog.json"
@@ -503,6 +504,8 @@ def main() -> int:
 
         media_id = publish_reel(out_mp4, caption, ig_user_id, ig_token, audio_track=None)
         fb_video_id = crosspost_fb_reel(out_mp4, caption, fb_page_id, ig_token) if fb_page_id else None
+        yt_title = f"Radhe Radhe! {carousel['theme']} Laddu Gopal Poshak Collection"
+        yt_url = crosspost_youtube_short(out_mp4, yt_title, caption, extra_tags=carousel.get("colors", []), base_dir=BASE_DIR)
 
         state.setdefault("posted_carousels", []).append(carousel["id"])
         state.setdefault("history", []).append(
@@ -515,11 +518,12 @@ def main() -> int:
                 "audio": {"mode": "baked_viral_krishna_bhajan"},
                 "media_id": media_id,
                 "fb_post_id": fb_video_id,
+                "youtube_url": yt_url,
             }
         )
         state["history"] = state["history"][-200:]
         save_json(STATE_PATH, state)
-        print(f"SUCCESS: Published Highlight Reel -> ig_media_id={media_id} | fb_video_id={fb_video_id}")
+        print(f"SUCCESS: Published Highlight Reel -> ig_media_id={media_id} | fb_video_id={fb_video_id} | yt_url={yt_url}")
         return 0
 
     # Real making Reels mode (from reels_queue.json) with niche devotional ig_audio
@@ -562,6 +566,8 @@ def main() -> int:
         video_url=raw_github_url(reel_item["video_path"]),
     )
     fb_video_id = crosspost_fb_reel(reel_file, caption, fb_page_id, ig_token) if fb_page_id else None
+    yt_title = f"Handmade {reel_item['title']} Laddu Gopal Poshak ({reel_item['sku']})"
+    yt_url = crosspost_youtube_short(reel_file, yt_title, caption, extra_tags=[reel_item.get("color", ""), reel_item.get("sku", "")], base_dir=BASE_DIR)
 
     state.setdefault("posted_reels", []).append(reel_item["id"])
     state.setdefault("history", []).append(
@@ -574,11 +580,12 @@ def main() -> int:
             "audio": audio_track or {"mode": "baked_viral_krishna_bhajan"},
             "media_id": media_id,
             "fb_video_id": fb_video_id,
+            "youtube_url": yt_url,
         }
     )
     state["history"] = state["history"][-200:]
     save_json(STATE_PATH, state)
-    print(f"SUCCESS: Published reel -> ig_media_id={media_id} | fb_video_id={fb_video_id}")
+    print(f"SUCCESS: Published reel -> ig_media_id={media_id} | fb_video_id={fb_video_id} | yt_url={yt_url}")
     return 0
 
 
