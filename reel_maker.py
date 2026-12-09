@@ -95,10 +95,13 @@ def _render_reel_frame(
     draw.rounded_rectangle([140, 110, 940, 195], radius=42, fill=(122, 31, 61, 235), outline=(212, 168, 67, 255), width=3)
     draw.text((REEL_W // 2, 152), "MRK DIVINE  •  LADDU GOPAL POSHAK", font=font_brand, fill=(255, 244, 214, 255), anchor="mm")
 
-    # Small slide badge in top-right of product card
+    # Dynamic slide badge in top-right of product card
     if slide_label:
-        draw.rounded_rectangle([card_x + card_w - 245, card_y + 22, card_x + card_w - 22, card_y + 74], radius=22, fill=(30, 18, 22, 200))
-        draw.text((card_x + card_w - 133, card_y + 48), slide_label.upper(), font=_load_font(24, bold=True), fill=(255, 223, 145, 255), anchor="mm")
+        lbl = slide_label.upper()[:30]
+        badge_font = _load_font(24, bold=True)
+        pill_w = max(220, min(620, len(lbl) * 16 + 46))
+        draw.rounded_rectangle([card_x + card_w - pill_w - 22, card_y + 22, card_x + card_w - 22, card_y + 74], radius=22, fill=(30, 18, 22, 215))
+        draw.text((card_x + card_w - 22 - pill_w // 2, card_y + 48), lbl, font=badge_font, fill=(255, 223, 145, 255), anchor="mm")
 
     # Bottom info card
     box_top = 1500
@@ -245,3 +248,54 @@ def build_reel(product: dict[str, Any], base_dir: Path, output_mp4: Path) -> Pat
             raise RuntimeError(f"FFmpeg failed:\n{proc.stderr[-1500:]}")
 
     return output_mp4
+
+
+def build_collection_highlight_reel(
+    carousel: dict[str, Any],
+    base_dir: Path,
+    output_mp4: Path,
+    catalog_by_sku: dict[str, Any] | None = None,
+) -> Path:
+    """Build a 9:16 Highlight Reel from a design's color variants + detail shots with viral Krishna bhajan audio."""
+    slides = carousel.get("slides", [])
+    highlight_imgs: list[dict[str, str]] = []
+    seen_paths: set[str] = set()
+
+    # Pass 1: Cover/front highlight shot for each color variant
+    for sl in slides:
+        img_rel = sl.get("image_path")
+        if img_rel and img_rel not in seen_paths and (base_dir / img_rel).exists():
+            color = str(sl.get("color") or "").strip()
+            sku = str(sl.get("sku") or "").strip()
+            label = f"{color} • {sku}" if color and sku else (color or sku or "Highlight")
+            highlight_imgs.append({"path": img_rel, "label": label})
+            seen_paths.add(img_rel)
+
+    # Pass 2: Add close-up/handwork highlight shots (skip Size Guide) until 4-5 total slides (~13-16s)
+    if catalog_by_sku and len(highlight_imgs) < 4:
+        for sl in slides:
+            prod = catalog_by_sku.get(sl.get("sku", ""), {})
+            for im in prod.get("images", []):
+                if im.get("label") == "Size Guide":
+                    continue
+                img_rel = im.get("path")
+                if img_rel and img_rel not in seen_paths and (base_dir / img_rel).exists():
+                    color = str(sl.get("color") or "").strip()
+                    lbl = f"{color} • {im.get('label', 'Detail')}" if color else str(im.get("label", "Detail"))
+                    highlight_imgs.append({"path": img_rel, "label": lbl})
+                    seen_paths.add(img_rel)
+                    if len(highlight_imgs) >= 4:
+                        break
+            if len(highlight_imgs) >= 4:
+                break
+
+    skus = [str(sl.get("sku", "")) for sl in slides if sl.get("sku")]
+    synth_product = {
+        "id": carousel.get("id", "Design"),
+        "sku": " / ".join(skus[:2]) + ("+" if len(skus) > 2 else ""),
+        "title": carousel.get("theme", carousel.get("id", "Designer Poshak")),
+        "min_price": carousel.get("min_price", 490),
+        "sizes": carousel.get("sizes") or [1, 2, 3, 4, 5, 6, 7, 8],
+        "images": highlight_imgs[:5],
+    }
+    return build_reel(synth_product, base_dir, output_mp4)

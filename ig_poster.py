@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -13,6 +14,8 @@ from pathlib import Path
 from typing import Any
 
 import requests
+
+from reel_maker import build_collection_highlight_reel
 
 BASE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = BASE_DIR / "catalog.json"
@@ -420,9 +423,9 @@ def _today_completed_slots(state: dict[str, Any], now_ist: datetime) -> set[str]
             continue
         if entry.get("mode") == "reel" and dt.hour >= 8:
             done.add("morning")
-        elif entry.get("mode") == "carousel" and dt.hour >= 19:
+        elif entry.get("mode") in ("carousel", "highlight_reel") and dt.hour >= 19:
             done.add("evening")
-        elif entry.get("mode") == "carousel" and dt.hour >= 8:
+        elif entry.get("mode") in ("carousel", "highlight_reel") and dt.hour >= 8:
             done.add("morning")
     return done
 
@@ -481,37 +484,42 @@ def main() -> int:
             return 1
 
         carousel = pick_next_carousel(carousels, state)
-        image_urls = [raw_github_url(sl["image_path"]) for sl in carousel["slides"]]
-        caption = build_carousel_caption(carousel)
+        catalog_list = load_json(CATALOG_PATH, [])
+        catalog_by_sku = {p["sku"]: p for p in catalog_list if p.get("sku")}
+        caption = build_carousel_caption(carousel).replace("👉 Swipe Karein!", "👉 Dekhiye Highlight Reel!")
+        caption = caption.replace("Comment mein Slide No. batayein! 👇", "Comment mein apna favourite colour batayein! 👇")
 
-        print("=== COLOUR-VARIATION CAROUSEL (BG STYLED ONLY) ===")
-        print(f"Design: {carousel['id']} | Theme: {carousel['theme']} | Slides: {len(image_urls)}")
-        for url in image_urls:
-            print(" -", url)
+        safe_slug = re.sub(r"[^A-Za-z0-9_-]+", "_", carousel["id"]).strip("_") or "design"
+        out_mp4 = BASE_DIR / "out" / f"highlight_{safe_slug}.mp4"
+        build_collection_highlight_reel(carousel, BASE_DIR, out_mp4, catalog_by_sku=catalog_by_sku)
+
+        print("=== COLLECTION HIGHLIGHT ANIMATED REEL (OPTION 2 + VIRAL BHAJAN) ===")
+        print(f"Design: {carousel['id']} | Theme: {carousel['theme']} | Output: {out_mp4} ({out_mp4.stat().st_size / (1024 * 1024):.2f} MB)")
         print("\nCaption:\n" + caption + "\n")
 
         if is_dry:
-            print("DRY RUN: No live Instagram/FB post was created.")
+            print("DRY RUN: Highlight Reel built locally, no live Instagram/FB post was created.")
             return 0
 
-        media_id = publish_carousel(image_urls, caption, ig_user_id, ig_token)
-        fb_post_id = crosspost_fb_carousel(image_urls, caption, fb_page_id, ig_token) if fb_page_id else None
+        media_id = publish_reel(out_mp4, caption, ig_user_id, ig_token, audio_track=None)
+        fb_video_id = crosspost_fb_reel(out_mp4, caption, fb_page_id, ig_token) if fb_page_id else None
 
         state.setdefault("posted_carousels", []).append(carousel["id"])
         state.setdefault("history", []).append(
             {
                 "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
                 "slot": slot_name,
-                "mode": "carousel",
+                "mode": "highlight_reel",
                 "carousel_id": carousel["id"],
                 "skus": [sl["sku"] for sl in carousel["slides"]],
+                "audio": {"mode": "baked_viral_krishna_bhajan"},
                 "media_id": media_id,
-                "fb_post_id": fb_post_id,
+                "fb_post_id": fb_video_id,
             }
         )
         state["history"] = state["history"][-200:]
         save_json(STATE_PATH, state)
-        print(f"SUCCESS: Published carousel -> ig_media_id={media_id} | fb_post_id={fb_post_id}")
+        print(f"SUCCESS: Published Highlight Reel -> ig_media_id={media_id} | fb_video_id={fb_video_id}")
         return 0
 
     # Real making Reels mode (from reels_queue.json) with niche devotional ig_audio
