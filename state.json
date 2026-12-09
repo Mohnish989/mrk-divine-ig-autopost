@@ -171,6 +171,18 @@
       },
       "media_id": "17897798079456371",
       "fb_video_id": null
+    },
+    {
+      "timestamp_ist": "2026-12-09T22:21:42+05:30",
+      "slot": "evening",
+      "mode": "carousel",
+      "carousel_id": "Design 05",
+      "skus": [
+        "SHRI-LGD-185",
+        "SHRI-LGD-188"
+      ],
+      "media_id": "18055545194811041",
+      "fb_post_id": null
     }
   ],
   "last_reel_category": "not_wear",
@@ -178,6 +190,7 @@
     "Design 01",
     "Design 02",
     "Design 03",
-    "Design 04"
+    "Design 04",
+    "Design 05"
   ]
 }
