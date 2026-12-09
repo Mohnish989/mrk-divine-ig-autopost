@@ -33,16 +33,16 @@ HASHTAGS_5 = [
     "#HandmadePoshak",
 ]
 
-# Curated devotional Krishna / Vrindavan / Bansuri tracks verified in Meta ig_audio API
+# Curated devotional & trending Krishna / Vrindavan / Bhakti tracks verified in Meta GET /ig_audio
 NICHE_AUDIO_TRACKS = [
+    {"audio_id": "1015015747550408", "title": "कान्हा तुझे कहाँ मैं ढूँढूँ", "artist": "Anju Kataria"},
+    {"audio_id": "214989466449705", "title": "Mere Nain", "artist": "Prateek Gandhi"},
+    {"audio_id": "211471743282546", "title": "Raghupati Ragava Raja Ram (feat. Sandeep Das)", "artist": "Mike Block"},
+    {"audio_id": "2417589738319876", "title": "Kannan Kuzhal", "artist": "Dhruv Goel"},
+    {"audio_id": "1310837464075668", "title": "Raghupati Raghav", "artist": "stereogully"},
     {"audio_id": "191366358729796", "title": "Nanda Gopa", "artist": "Vijay Karthigeyan"},
     {"audio_id": "517243736060681", "title": "Yashoda", "artist": "Vijay Karthigeyan"},
-    {"audio_id": "653398661798522", "title": "Murari Matha", "artist": "Vijay Karthigeyan"},
-    {"audio_id": "949935118678174", "title": "Brindavan To Brooklyn", "artist": "Janapriyan Levine"},
-    {"audio_id": "534555938556909", "title": "Haare Haare (Instrumental)", "artist": "Janapriyan Levine"},
     {"audio_id": "1803923983802801", "title": "Om", "artist": "stereogully"},
-    {"audio_id": "226065877006928", "title": "Vayam", "artist": "Satish Raghunathan"},
-    {"audio_id": "1310837464075668", "title": "Raghupati Raghav", "artist": "stereogully"},
 ]
 
 # Core devotional shopping SEO keywords pool (exact 25 selected per post)
@@ -266,8 +266,35 @@ def publish_reel(
     ig_user_id: str,
     token: str,
     audio_track: dict[str, str] | None = None,
+    video_url: str | None = None,
 ) -> str:
     file_size = video_path.stat().st_size
+    used_remote_url = False
+    init_res: dict[str, Any] | None = None
+
+    if audio_track and video_url:
+        url_payload: dict[str, Any] = {
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption,
+            "share_to_feed": "true",
+            "audio_configuration": json.dumps(
+                {
+                    "audio_id": audio_track["audio_id"],
+                    "audio_volume": 100,
+                    "video_volume": 0,
+                    "should_loop_audio": True,
+                }
+            ),
+            "access_token": token,
+        }
+        try:
+            init_res = _graph_post(f"{ig_user_id}/media", url_payload)
+            used_remote_url = True
+            print(f"Attached IG Audio via video_url: {audio_track['title']} ({audio_track['audio_id']})")
+        except RuntimeError as exc:
+            print(f"WARN video_url + audio_configuration failed, falling back to resumable upload: {exc}")
+
     base_payload: dict[str, Any] = {
         "upload_type": "resumable",
         "media_type": "REELS",
@@ -276,20 +303,19 @@ def publish_reel(
         "access_token": token,
     }
 
-    init_res: dict[str, Any] | None = None
-    if audio_track:
+    if init_res is None and audio_track:
         payload_with_audio = dict(base_payload)
         payload_with_audio["audio_configuration"] = json.dumps(
             {
                 "audio_id": audio_track["audio_id"],
-                "audio_volume": 85,
-                "video_volume": 25,
+                "audio_volume": 100,
+                "video_volume": 0,
                 "should_loop_audio": True,
             }
         )
         try:
             init_res = _graph_post(f"{ig_user_id}/media", payload_with_audio)
-            print(f"Attached IG Audio: {audio_track['title']} ({audio_track['audio_id']})")
+            print(f"Attached IG Audio via resumable: {audio_track['title']} ({audio_track['audio_id']})")
         except RuntimeError as exc:
             print(f"WARN audio_configuration rejected, falling back to video audio: {exc}")
 
@@ -297,19 +323,19 @@ def publish_reel(
         init_res = _graph_post(f"{ig_user_id}/media", base_payload)
 
     container_id = init_res["id"]
-    upload_uri = init_res.get("uri", f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{container_id}")
-
-    headers = {
-        "Authorization": f"OAuth {token}",
-        "offset": "0",
-        "file_size": str(file_size),
-        "Content-Type": "application/octet-stream",
-    }
-    with video_path.open("rb") as fh:
-        up_resp = requests.post(upload_uri, headers=headers, data=fh.read(), timeout=180)
-    up_json = up_resp.json()
-    if up_resp.status_code >= 400 or not up_json.get("success", True):
-        raise RuntimeError(f"Reel upload failed ({up_resp.status_code}): {up_json}")
+    if not used_remote_url:
+        upload_uri = init_res.get("uri", f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{container_id}")
+        headers = {
+            "Authorization": f"OAuth {token}",
+            "offset": "0",
+            "file_size": str(file_size),
+            "Content-Type": "application/octet-stream",
+        }
+        with video_path.open("rb") as fh:
+            up_resp = requests.post(upload_uri, headers=headers, data=fh.read(), timeout=180)
+        up_json = up_resp.json()
+        if up_resp.status_code >= 400 or not up_json.get("success", True):
+            raise RuntimeError(f"Reel upload failed ({up_resp.status_code}): {up_json}")
 
     _wait_container(container_id, token, timeout_sec=240)
     pub = _graph_post(
@@ -514,7 +540,14 @@ def main() -> int:
         print("DRY RUN: No live Reel was published.")
         return 0
 
-    media_id = publish_reel(reel_file, caption, ig_user_id, ig_token, audio_track=audio_track)
+    media_id = publish_reel(
+        reel_file,
+        caption,
+        ig_user_id,
+        ig_token,
+        audio_track=audio_track,
+        video_url=raw_github_url(reel_item["video_path"]),
+    )
     fb_video_id = crosspost_fb_reel(reel_file, caption, fb_page_id, ig_token) if fb_page_id else None
 
     state.setdefault("posted_reels", []).append(reel_item["id"])
