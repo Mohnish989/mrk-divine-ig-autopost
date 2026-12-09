@@ -290,9 +290,15 @@ def build_collection_highlight_reel(
                 break
 
     skus = [str(sl.get("sku", "")) for sl in slides if sl.get("sku")]
+    if len(skus) >= 2:
+        sku_label = f"{skus[0]}–{skus[-1].split('-')[-1]}"
+    elif skus:
+        sku_label = skus[0]
+    else:
+        sku_label = str(carousel.get("id", "Design"))
     synth_product = {
         "id": carousel.get("id", "Design"),
-        "sku": " / ".join(skus[:2]) + ("+" if len(skus) > 2 else ""),
+        "sku": sku_label,
         "title": carousel.get("theme", carousel.get("id", "Designer Poshak")),
         "min_price": carousel.get("min_price", 490),
         "sizes": carousel.get("sizes") or [1, 2, 3, 4, 5, 6, 7, 8],
