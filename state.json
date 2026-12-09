@@ -8,7 +8,8 @@
     "SHRI-LGD-008",
     "SHRI-LGD-009",
     "SHRI-LGD-010",
-    "SHRI-LGD-011"
+    "SHRI-LGD-011",
+    "SHRI-LGD-012"
   ],
   "history": [
     {
@@ -183,6 +184,20 @@
       ],
       "media_id": "18055545194811041",
       "fb_post_id": null
+    },
+    {
+      "timestamp_ist": "2026-12-10T04:26:22+05:30",
+      "slot": "manual",
+      "mode": "reel",
+      "sku": "SHRI-LGD-012",
+      "video_path": "reels/SHRI-LGD-012_MAKING_15S.mp4",
+      "audio": {
+        "audio_id": "1015015747550408",
+        "title": "कान्हा तुझे कहाँ मैं ढूँढूँ",
+        "artist": "Anju Kataria"
+      },
+      "media_id": "17984499549305498",
+      "fb_video_id": null
     }
   ],
   "last_reel_category": "not_wear",
