@@ -22,6 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = BASE_DIR / "catalog.json"
 CAROUSELS_PATH = BASE_DIR / "carousels.json"
 REELS_QUEUE_PATH = BASE_DIR / "reels_queue.json"
+YOUTUBE_BACKLOG_PATH = BASE_DIR / "youtube_backlog.json"
 STATE_PATH = BASE_DIR / "state.json"
 
 GRAPH_VERSION = os.getenv("IG_GRAPH_VERSION", "v22.0")
@@ -405,6 +406,82 @@ def crosspost_fb_reel(video_path: Path, caption: str, fb_page_id: str, token: st
         return None
 
 
+def _publish_daily_youtube_slot(
+    state: dict[str, Any],
+    now_ist: datetime,
+    fallback_video: Path,
+    fallback_title: str,
+    fallback_desc: str,
+    fallback_tags: list[str],
+    fallback_id: str,
+    dry_run: bool = False,
+) -> str | None:
+    """Publish at most 2 Shorts/day to SHRI GORI Arts YouTube (IG backlog first, then new Reels)."""
+    today = now_ist.strftime("%Y-%m-%d")
+    yt_history = state.setdefault("youtube_history", [])
+    today_yt_count = sum(1 for item in yt_history if item.get("timestamp_ist", "").startswith(today))
+    if today_yt_count >= 2:
+        print(f"INFO YouTube Shorts daily limit reached ({today_yt_count}/2) for {today}.")
+        return None
+
+    posted_yt = set(state.setdefault("posted_youtube_ids", []))
+    backlog = load_json(YOUTUBE_BACKLOG_PATH, [])
+    chosen = None
+    for b in backlog:
+        bid = str(b.get("id", ""))
+        bpath = BASE_DIR / str(b.get("video_path", ""))
+        if bid and bid not in posted_yt and bpath.exists():
+            chosen = {
+                "id": bid,
+                "video_path": bpath,
+                "title": str(b.get("title", "Laddu Gopal Poshak Collection")),
+                "description": str(b.get("description", "")),
+                "tags": list(b.get("tags", [])),
+                "source": str(b.get("source", "ig_backlog")),
+            }
+            break
+
+    if chosen is None and fallback_id not in posted_yt and fallback_video.exists():
+        chosen = {
+            "id": fallback_id,
+            "video_path": fallback_video,
+            "title": fallback_title,
+            "description": fallback_desc,
+            "tags": fallback_tags,
+            "source": "fresh_reel",
+        }
+
+    if chosen is None:
+        print("INFO No new unposted YouTube Short candidate found.")
+        return None
+
+    print(f"=== YOUTUBE SHORTS SLOT ({today_yt_count + 1}/2) -> {chosen['id']} ({chosen['source']}) ===")
+    print(f"File: {chosen['video_path'].name} | Title: {chosen['title']}")
+    if dry_run:
+        print("DRY RUN: YouTube Short previewed (no live upload).")
+        return None
+
+    yt_url = crosspost_youtube_short(
+        chosen["video_path"],
+        chosen["title"],
+        chosen["description"],
+        extra_tags=chosen["tags"],
+        base_dir=BASE_DIR,
+    )
+    if yt_url:
+        state["posted_youtube_ids"].append(chosen["id"])
+        yt_history.append(
+            {
+                "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
+                "id": chosen["id"],
+                "source": chosen["source"],
+                "youtube_url": yt_url,
+            }
+        )
+        state["youtube_history"] = yt_history[-200:]
+    return yt_url
+
+
 def _today_completed_slots(state: dict[str, Any], now_ist: datetime) -> set[str]:
     """Return slots ('morning', 'evening') already posted today in IST."""
     today = now_ist.strftime("%Y-%m-%d")
@@ -499,13 +576,32 @@ def main() -> int:
         print("\nCaption:\n" + caption + "\n")
 
         if is_dry:
+            _publish_daily_youtube_slot(
+                state,
+                now_ist,
+                out_mp4,
+                f"Radhe Radhe! {carousel['theme']} Laddu Gopal Poshak Collection",
+                caption,
+                carousel.get("colors", []),
+                carousel["id"],
+                dry_run=True,
+            )
             print("DRY RUN: Highlight Reel built locally, no live Instagram/FB post was created.")
             return 0
 
         media_id = publish_reel(out_mp4, caption, ig_user_id, ig_token, audio_track=None)
         fb_video_id = crosspost_fb_reel(out_mp4, caption, fb_page_id, ig_token) if fb_page_id else None
         yt_title = f"Radhe Radhe! {carousel['theme']} Laddu Gopal Poshak Collection"
-        yt_url = crosspost_youtube_short(out_mp4, yt_title, caption, extra_tags=carousel.get("colors", []), base_dir=BASE_DIR)
+        yt_url = _publish_daily_youtube_slot(
+            state,
+            now_ist,
+            out_mp4,
+            yt_title,
+            caption,
+            carousel.get("colors", []),
+            carousel["id"],
+            dry_run=False,
+        )
 
         state.setdefault("posted_carousels", []).append(carousel["id"])
         state.setdefault("history", []).append(
@@ -554,6 +650,16 @@ def main() -> int:
     print("\nCaption:\n" + caption + "\n")
 
     if is_dry:
+        _publish_daily_youtube_slot(
+            state,
+            now_ist,
+            reel_file,
+            f"Handmade {reel_item['title']} Laddu Gopal Poshak ({reel_item['sku']})",
+            caption,
+            [reel_item.get("color", ""), reel_item.get("sku", "")],
+            reel_item["sku"],
+            dry_run=True,
+        )
         print("DRY RUN: No live Reel was published.")
         return 0
 
@@ -567,7 +673,16 @@ def main() -> int:
     )
     fb_video_id = crosspost_fb_reel(reel_file, caption, fb_page_id, ig_token) if fb_page_id else None
     yt_title = f"Handmade {reel_item['title']} Laddu Gopal Poshak ({reel_item['sku']})"
-    yt_url = crosspost_youtube_short(reel_file, yt_title, caption, extra_tags=[reel_item.get("color", ""), reel_item.get("sku", "")], base_dir=BASE_DIR)
+    yt_url = _publish_daily_youtube_slot(
+        state,
+        now_ist,
+        reel_file,
+        yt_title,
+        caption,
+        [reel_item.get("color", ""), reel_item.get("sku", "")],
+        reel_item["sku"],
+        dry_run=False,
+    )
 
     state.setdefault("posted_reels", []).append(reel_item["id"])
     state.setdefault("history", []).append(
