@@ -245,6 +245,22 @@
       "media_id": "17949164283367611",
       "fb_post_id": null,
       "youtube_url": "https://youtube.com/shorts/orcWmEwICN4"
+    },
+    {
+      "timestamp_ist": "2026-12-11T19:12:52+05:30",
+      "slot": "evening",
+      "mode": "highlight_reel",
+      "carousel_id": "Design 08",
+      "skus": [
+        "SHRI-LGD-200",
+        "SHRI-LGD-201"
+      ],
+      "audio": {
+        "mode": "baked_viral_krishna_bhajan"
+      },
+      "media_id": "18124804171952056",
+      "fb_post_id": null,
+      "youtube_url": "https://youtube.com/shorts/jaSJ8_LLZ2M"
     }
   ],
   "last_reel_category": "not_wear",
@@ -255,7 +271,8 @@
     "Design 04",
     "Design 05",
     "Design 06",
-    "Design 07"
+    "Design 07",
+    "Design 08"
   ],
   "youtube_history": [
     {
@@ -275,11 +292,18 @@
       "id": "IG_DeyuTnHMn13",
       "source": "instagram_download",
       "youtube_url": "https://youtube.com/shorts/orcWmEwICN4"
+    },
+    {
+      "timestamp_ist": "2026-12-11T19:12:52+05:30",
+      "id": "IG_DecXfUdM9bh",
+      "source": "instagram_download",
+      "youtube_url": "https://youtube.com/shorts/jaSJ8_LLZ2M"
     }
   ],
   "posted_youtube_ids": [
     "IG_Dgcd-Gct1JB",
     "IG_De5eoMXB_O3",
-    "IG_DeyuTnHMn13"
+    "IG_DeyuTnHMn13",
+    "IG_DecXfUdM9bh"
   ]
 }
