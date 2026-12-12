@@ -15,7 +15,6 @@ from typing import Any
 
 import requests
 
-from reel_maker import build_collection_highlight_reel
 from youtube_poster import crosspost_youtube_short
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -123,7 +122,7 @@ def build_carousel_caption(carousel: dict[str, Any]) -> str:
     colors = carousel.get("colors", [])
     slides = carousel.get("slides", [])
     sizes = carousel.get("sizes") or [1, 2, 3, 4, 5, 6, 7, 8]
-    min_price = carousel.get("min_price", 490)
+    min_price = carousel.get("min_price")  # Price intentionally omitted from public captions
     size_str = f"{min(sizes)} to {max(sizes)}" if len(sizes) > 1 else str(sizes[0])
 
     slide_lines = []
@@ -144,7 +143,7 @@ def build_carousel_caption(carousel: dict[str, Any]) -> str:
         "🎨 Colours in this Carousel:",
         *slide_lines,
         "",
-        f"📏 Available Sizes: {size_str} | 💰 Starting ₹{min_price}",
+        f"📏 Available Sizes: {size_str}",
         "💬 Aapke Lalla par kaunsa colour sabse pyaara lagega? Comment mein Slide No. batayein! 👇",
         "🔖 Pasand aaye toh Save & Share zaroor karein!",
         "🛍️ Order karne ke liye apna pasandida SKU likh kar DM karein.",
@@ -160,7 +159,6 @@ def build_reel_caption(reel_item: dict[str, Any]) -> str:
     title = str(reel_item.get("title", "Designer Laddu Gopal Poshak")).strip()
     color = str(reel_item.get("color", "")).strip()
     sku = str(reel_item.get("sku", "")).strip()
-    min_price = reel_item.get("min_price", 490)
     sizes = reel_item.get("sizes") or [1, 2, 3, 4, 5, 6, 7, 8]
     size_str = f"{min(sizes)} to {max(sizes)}" if len(sizes) > 1 else str(sizes[0])
     keywords_25 = build_25_keywords(title, [c.strip() for c in color.replace(" and ", ",").split(",") if c.strip()])
@@ -172,9 +170,9 @@ def build_reel_caption(reel_item: dict[str, Any]) -> str:
         "",
         f"🌸 Colour: {color}" if color else "🌸 Handcrafted Devotional Collection",
         "🧵 Dekhiye is poshak ke making ki sundar jhalak — Har ek moti aur phool pyaar se sajaya gaya hai!",
-        f"📏 Available Sizes: {size_str} | 💰 Starting ₹{min_price} | SKU: {sku}",
+        f"📏 Available Sizes: {size_str} | SKU: {sku}",
         "💬 Aapko ye handmade design kaisa laga? Comment mein 'Radhe Radhe' zaroor likhein! 🙏",
-        f'🛍️ Size, rate aur order ke liye "{sku}" likh kar DM karein!',
+        f'🛍️ Size aur order ke liye "{sku}" likh kar DM karein!',
         "",
         " ".join(HASHTAGS_5),
         "",
@@ -550,8 +548,29 @@ def main() -> int:
         if next_reel is not None:
             mode = "reel"
         else:
-            print("All making Reels finished — switching automatically to Colour-Variation Carousel.")
-            mode = "post"
+            print("No unposted user-supplied Reels in reels_queue.json — skipping auto-generated IG Reel.")
+            yt_url = _publish_daily_youtube_slot(
+                state,
+                now_ist,
+                BASE_DIR / "_none.mp4",
+                "Shri Gori Arts Laddu Gopal Poshak",
+                "",
+                [],
+                "",
+                dry_run=is_dry,
+            )
+            if not is_dry:
+                state.setdefault("history", []).append(
+                    {
+                        "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
+                        "slot": slot_name,
+                        "mode": "reel_skipped_empty_queue",
+                        "youtube_url": yt_url,
+                    }
+                )
+                state["history"] = state["history"][-200:]
+                save_json(STATE_PATH, state)
+            return 0
     elif mode == "carousel":
         mode = "post"
 
@@ -562,44 +581,40 @@ def main() -> int:
             return 1
 
         carousel = pick_next_carousel(carousels, state)
-        catalog_list = load_json(CATALOG_PATH, [])
-        catalog_by_sku = {p["sku"]: p for p in catalog_list if p.get("sku")}
-        caption = build_carousel_caption(carousel).replace("👉 Swipe Karein!", "👉 Dekhiye Highlight Reel!")
-        caption = caption.replace("Comment mein Slide No. batayein! 👇", "Comment mein apna favourite colour batayein! 👇")
+        caption = build_carousel_caption(carousel)
+        image_urls = [raw_github_url(sl["image_path"]) for sl in carousel.get("slides", []) if sl.get("image_path")]
+        if len(image_urls) < 2:
+            print(f"ERROR: Carousel {carousel['id']} has <2 images, skipping.", file=sys.stderr)
+            return 1
 
-        safe_slug = re.sub(r"[^A-Za-z0-9_-]+", "_", carousel["id"]).strip("_") or "design"
-        out_mp4 = BASE_DIR / "out" / f"highlight_{safe_slug}.mp4"
-        build_collection_highlight_reel(carousel, BASE_DIR, out_mp4, catalog_by_sku=catalog_by_sku)
-
-        print("=== COLLECTION HIGHLIGHT ANIMATED REEL (OPTION 2 + VIRAL BHAJAN) ===")
-        print(f"Design: {carousel['id']} | Theme: {carousel['theme']} | Output: {out_mp4} ({out_mp4.stat().st_size / (1024 * 1024):.2f} MB)")
+        print("=== PHOTO CAROUSEL POST (NO AUTO-REEL, NO PRICE) ===")
+        print(f"Design: {carousel['id']} | Theme: {carousel['theme']} | Slides: {len(image_urls)}")
         print("\nCaption:\n" + caption + "\n")
 
         if is_dry:
             _publish_daily_youtube_slot(
                 state,
                 now_ist,
-                out_mp4,
-                f"Radhe Radhe! {carousel['theme']} Laddu Gopal Poshak Collection",
+                BASE_DIR / "_none.mp4",
+                f"Radhe Radhe! {carousel['theme']} Laddu Gopal Poshak",
                 caption,
                 carousel.get("colors", []),
-                carousel["id"],
+                "",
                 dry_run=True,
             )
-            print("DRY RUN: Highlight Reel built locally, no live Instagram/FB post was created.")
+            print("DRY RUN: Carousel validated locally, no live Instagram/FB post was created.")
             return 0
 
-        media_id = publish_reel(out_mp4, caption, ig_user_id, ig_token, audio_track=None)
-        fb_video_id = crosspost_fb_reel(out_mp4, caption, fb_page_id, ig_token) if fb_page_id else None
-        yt_title = f"Radhe Radhe! {carousel['theme']} Laddu Gopal Poshak Collection"
+        media_id = publish_carousel(image_urls, caption, ig_user_id, ig_token)
+        fb_post_id = crosspost_fb_carousel(image_urls, caption, fb_page_id, ig_token) if fb_page_id else None
         yt_url = _publish_daily_youtube_slot(
             state,
             now_ist,
-            out_mp4,
-            yt_title,
+            BASE_DIR / "_none.mp4",
+            f"Radhe Radhe! {carousel['theme']} Laddu Gopal Poshak",
             caption,
             carousel.get("colors", []),
-            carousel["id"],
+            "",
             dry_run=False,
         )
 
@@ -608,18 +623,17 @@ def main() -> int:
             {
                 "timestamp_ist": datetime.now(IST).isoformat(timespec="seconds"),
                 "slot": slot_name,
-                "mode": "highlight_reel",
+                "mode": "carousel",
                 "carousel_id": carousel["id"],
                 "skus": [sl["sku"] for sl in carousel["slides"]],
-                "audio": {"mode": "baked_viral_krishna_bhajan"},
                 "media_id": media_id,
-                "fb_post_id": fb_video_id,
+                "fb_post_id": fb_post_id,
                 "youtube_url": yt_url,
             }
         )
         state["history"] = state["history"][-200:]
         save_json(STATE_PATH, state)
-        print(f"SUCCESS: Published Highlight Reel -> ig_media_id={media_id} | fb_video_id={fb_video_id} | yt_url={yt_url}")
+        print(f"SUCCESS: Published Carousel -> ig_media_id={media_id} | fb_post_id={fb_post_id} | yt_url={yt_url}")
         return 0
 
     # Real making Reels mode (from reels_queue.json) with niche devotional ig_audio

@@ -93,7 +93,7 @@ def _render_reel_frame(
     font_cta = _load_font(30, bold=False)
 
     draw.rounded_rectangle([140, 110, 940, 195], radius=42, fill=(122, 31, 61, 235), outline=(212, 168, 67, 255), width=3)
-    draw.text((REEL_W // 2, 152), "MRK DIVINE  •  LADDU GOPAL POSHAK", font=font_brand, fill=(255, 244, 214, 255), anchor="mm")
+    draw.text((REEL_W // 2, 152), "SHRI GORI ARTS  •  LADDU GOPAL POSHAK", font=font_brand, fill=(255, 244, 214, 255), anchor="mm")
 
     # Dynamic slide badge in top-right of product card
     if slide_label:
@@ -124,7 +124,7 @@ def _render_reel_frame(
     draw.text((REEL_W // 2, box_top + 62), title, font=font_title, fill=(255, 255, 255, 255), anchor="mm")
     draw.text(
         (REEL_W // 2, box_top + 132),
-        f"Starting ₹{min_price}   |   {size_text}   |   {sku}",
+        f"{size_text}   |   {sku}",
         font=font_meta,
         fill=(255, 215, 115, 255),
         anchor="mm",
