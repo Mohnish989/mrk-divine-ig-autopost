@@ -422,6 +422,26 @@
       "slot": "morning",
       "mode": "reel_skipped_empty_queue",
       "youtube_url": "https://youtube.com/shorts/ddWeDAYj998"
+    },
+    {
+      "timestamp_ist": "2026-12-19T19:13:11+05:30",
+      "slot": "evening",
+      "mode": "carousel",
+      "carousel_id": "Design 17",
+      "skus": [
+        "SHRI-LGD-260",
+        "SHRI-LGD-418",
+        "SHRI-LGD-419",
+        "SHRI-LGD-438",
+        "SHRI-LGD-455",
+        "SHRI-LGD-456",
+        "SHRI-LGD-457",
+        "SHRI-LGD-458",
+        "SHRI-LGD-459"
+      ],
+      "media_id": "18131419051906526",
+      "fb_post_id": null,
+      "youtube_url": "https://youtube.com/shorts/uXSbmgaVqJo"
     }
   ],
   "last_reel_category": "not_wear",
@@ -441,7 +461,8 @@
     "Design 13",
     "Design 14",
     "Design 15",
-    "Design 16"
+    "Design 16",
+    "Design 17"
   ],
   "youtube_history": [
     {
@@ -557,6 +578,12 @@
       "id": "SHRI-LGD-006",
       "source": "ig_making_reel",
       "youtube_url": "https://youtube.com/shorts/ddWeDAYj998"
+    },
+    {
+      "timestamp_ist": "2026-12-19T19:13:11+05:30",
+      "id": "SHRI-LGD-005",
+      "source": "ig_making_reel",
+      "youtube_url": "https://youtube.com/shorts/uXSbmgaVqJo"
     }
   ],
   "posted_youtube_ids": [
@@ -578,6 +605,7 @@
     "SHRI-LGD-009",
     "SHRI-LGD-008",
     "SHRI-LGD-007",
-    "SHRI-LGD-006"
+    "SHRI-LGD-006",
+    "SHRI-LGD-005"
   ]
 }
