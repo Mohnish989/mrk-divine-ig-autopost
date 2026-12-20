@@ -448,6 +448,20 @@
       "slot": "morning",
       "mode": "reel_skipped_empty_queue",
       "youtube_url": "https://youtube.com/shorts/5hIs9YNFHhc"
+    },
+    {
+      "timestamp_ist": "2026-12-20T21:42:36+05:30",
+      "slot": "evening",
+      "mode": "carousel",
+      "carousel_id": "Design 18",
+      "skus": [
+        "SHRI-LGD-267",
+        "SHRI-LGD-284",
+        "SHRI-LGD-290"
+      ],
+      "media_id": "17998504527062001",
+      "fb_post_id": null,
+      "youtube_url": null
     }
   ],
   "last_reel_category": "not_wear",
@@ -468,7 +482,8 @@
     "Design 14",
     "Design 15",
     "Design 16",
-    "Design 17"
+    "Design 17",
+    "Design 18"
   ],
   "youtube_history": [
     {
