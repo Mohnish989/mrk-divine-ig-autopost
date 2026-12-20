@@ -442,6 +442,12 @@
       "media_id": "18131419051906526",
       "fb_post_id": null,
       "youtube_url": "https://youtube.com/shorts/uXSbmgaVqJo"
+    },
+    {
+      "timestamp_ist": "2026-12-20T14:04:54+05:30",
+      "slot": "morning",
+      "mode": "reel_skipped_empty_queue",
+      "youtube_url": "https://youtube.com/shorts/5hIs9YNFHhc"
     }
   ],
   "last_reel_category": "not_wear",
@@ -584,6 +590,12 @@
       "id": "SHRI-LGD-005",
       "source": "ig_making_reel",
       "youtube_url": "https://youtube.com/shorts/uXSbmgaVqJo"
+    },
+    {
+      "timestamp_ist": "2026-12-20T14:04:54+05:30",
+      "id": "SHRI-LGD-002",
+      "source": "ig_making_reel",
+      "youtube_url": "https://youtube.com/shorts/5hIs9YNFHhc"
     }
   ],
   "posted_youtube_ids": [
@@ -606,6 +618,7 @@
     "SHRI-LGD-008",
     "SHRI-LGD-007",
     "SHRI-LGD-006",
-    "SHRI-LGD-005"
+    "SHRI-LGD-005",
+    "SHRI-LGD-002"
   ]
 }
