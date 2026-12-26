@@ -569,6 +569,12 @@
       "media_id": "17887851576627332",
       "fb_post_id": null,
       "youtube_url": null
+    },
+    {
+      "timestamp_ist": "2026-12-26T14:24:47+05:30",
+      "slot": "morning",
+      "mode": "reel_skipped_empty_queue",
+      "youtube_url": null
     }
   ],
   "last_reel_category": "not_wear",
