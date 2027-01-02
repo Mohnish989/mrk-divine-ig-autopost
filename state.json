@@ -665,6 +665,12 @@
       "slot": "morning",
       "mode": "reel_skipped_empty_queue",
       "youtube_url": null
+    },
+    {
+      "timestamp_ist": "2027-01-02T14:58:49+05:30",
+      "slot": "morning",
+      "mode": "reel_skipped_empty_queue",
+      "youtube_url": null
     }
   ],
   "last_reel_category": "not_wear",
